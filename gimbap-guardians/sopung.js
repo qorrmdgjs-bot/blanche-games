@@ -1,5 +1,5 @@
 (() => {
-const greeting="./sopung.png", relief="./sopung-cameo.png";
+const greeting=document.getElementById("sopung-greeting").href, relief="./sopung-cameo.png";
 const picture = new Image();
 picture.src = greeting;
 const memory = new Set();
@@ -60,6 +60,7 @@ function guardGreeting(startSelector, compact) {
   window.addEventListener("blur", () => {
     if (dismissed) { pending.clear(); finishRelease(); }
   }, { once:true, signal:listeners.signal });
+  return () => { clearTimeout(autoClose); listeners.abort(); };
 }
 
 function first(event) {
@@ -96,14 +97,24 @@ function greet(anchor, ko) {
   box.querySelector("span").textContent = brand;
   box.querySelector("strong").textContent = ko ? "앗, 개미다!" : "Ants!";
   anchor.prepend(box);
-  if (fresh && (!picture.complete || !picture.naturalWidth)) {
+  if (!fresh || matchMedia("(prefers-reduced-motion:reduce)").matches) {
     compact();
-    box.querySelector("img").remove();
-  } else if (!fresh || matchMedia("(prefers-reduced-motion:reduce)").matches)
-    compact();
-  else {
-    box.classList.add("animate");
-    guardGreeting('[data-testid="quick-play"], [data-testid="campaign-play"], .travel-card button, .daily-actions button', compact);
+    return;
+  }
+  box.classList.add("animate");
+  const cancel = guardGreeting('[data-testid="quick-play"], [data-testid="campaign-play"], .travel-card button, .daily-actions button', compact);
+  if (!picture.complete || !picture.naturalWidth) {
+    box.style.visibility = "hidden";
+    // The PNG bytes arrived with the menu. Give the browser a short decode window.
+    const limit = new Promise(resolve => setTimeout(() => resolve(false), 100));
+    Promise.race([picture.decode().then(() => true, () => false), limit]).then(ready => {
+      if (!ready) {
+        if (!box.classList.contains("compact")) cancel();
+        compact();
+        box.querySelector("img")?.remove();
+      }
+      box.style.visibility = "";
+    });
   }
 }
 
