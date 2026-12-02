@@ -144,3 +144,4 @@ footer{background:var(--k);color:var(--p);padding:40px var(--pad) 28px;overflow:
 :lang(en) .nt{font-family:var(--disp)}.ns{color:#aaa;font-size:14px}
 .card.next:hover{box-shadow:10px 10px 0 var(--y)}
 @media (max-width:1000px){.card.next{display:none}}
+.mascot.hop img{animation:hop .4s cubic-bezier(.3,1.6,.5,1)}@keyframes hop{40%{transform:translateY(-22px) rotate(-6deg) scale(1.04)}}

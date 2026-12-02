@@ -10,7 +10,6 @@ if(matchMedia('(hover:hover)').matches){medias.forEach(m=>{const c=m.closest('.c
 else{const vo=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?start(x.target):stop(x.target)),{threshold:.75});medias.forEach(m=>vo.observe(m))}
 })();
 (()=>{const b=document.querySelector('.mascot'),d=document.querySelector('.egg');if(!b||!d)return;let n=0,t;
-const faces=['joy','proud','surprise','relief','welcome'],base=b.querySelector('img').src.replace(/[^/]+\.svg$/,'');
-b.addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,2500);b.querySelector('img').src=base+faces[(n-1)%faces.length]+'.svg';
+b.addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,2500);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');
 if(n>=5){n=0;d.showModal?d.showModal():d.setAttribute('open','')}});
 d.addEventListener('click',e=>{if(e.target===d)d.close()})})();

@@ -73,7 +73,7 @@ def page(L):
 <link rel="canonical" href="{canon}"><link rel="alternate" hreflang="ko" href="https://qorrmdgjs-bot.github.io{BASE}"><link rel="alternate" hreflang="en" href="https://qorrmdgjs-bot.github.io{BASE}en/">
 <meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:image" content="https://qorrmdgjs-bot.github.io{ART}wide.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}art/joy.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="{BASE}art/welcome.svg">
+<link rel="preload" as="image" href="{BASE}art/sopung-hotteok-640.webp" imagesrcset="{BASE}art/sopung-hotteok-640.webp 640w, {BASE}art/sopung-hotteok-1120.webp 1120w" imagesizes="(max-width:700px) 72vw, 40vw">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{BASE}style.css"></head><body>
@@ -84,7 +84,7 @@ def page(L):
 <section class="hero"><div class="bgword" aria-hidden="true">BITE<br>SIZED</div>
 <div class="htext"><p class="kick">{t['kicker']}</p><h1><span>{e(t['h1a'])}</span><span class="out">{e(t['h1b'])}</span></h1><p class="sub">{e(t['sub'])}</p>
 <div class="ctas"><a class="btn big k" href="{hot['launch']}">▶ {e(t['cta'])}</a><a class="btn big o" href="#games">{e(t['cta2'])} ↓</a></div></div>
-<div class="hart"><button class="mascot" type="button" aria-label="Sopungmari"><img src="{BASE}art/welcome.svg" width="520" height="520" alt="" fetchpriority="high"></button>
+<div class="hart"><button class="mascot" type="button" aria-label="Sopungmari"><img src="{BASE}art/sopung-hotteok-640.webp" srcset="{BASE}art/sopung-hotteok-640.webp 640w, {BASE}art/sopung-hotteok-1120.webp 1120w" sizes="(max-width:700px) 72vw, 40vw" width="640" height="640" alt="" fetchpriority="high"></button>
 <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#c">{e(t['badge']*2)}</textPath></text></svg>
 <span class="star" aria-hidden="true">✳</span></div></section>
 <div class="tick" aria-hidden="true"><div>{tick}{tick}</div></div>
