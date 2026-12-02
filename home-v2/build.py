@@ -1,0 +1,104 @@
+# home-v2 생성기: python3 build.py  →  index.html, en/index.html
+import json, html, pathlib
+ROOT = pathlib.Path(__file__).parent
+G = json.load(open(ROOT.parent / 'home-preview' / 'games.json'))
+BASE = '/blanche-games/home-v2/'
+ART = '/blanche-games/home-preview/art/'
+TAG = {'gimbap-guardians': ('디펜스', 'DEFENSE'), 'sonmat-scrub-house': ('힐링', 'CHILL'),
+       'office-paper-toss': ('아케이드', 'ARCADE'), 'bunsikjip': ('순발력', 'REFLEX'),
+       'gyeokpawang': ('벽돌깨기', 'BREAKOUT'), 'kimchi-making': ('요리', 'COOKING'),
+       'hotteok-flip': ('타이밍', 'TIMING')}
+T = {
+ 'ko': dict(lang='ko', other='EN', other_href=BASE + 'en/', title='한 입에 한 판 · Blanche Studio',
+   desc='설치 없이, 무료로, 한 판에 1분. 김밥·호떡·목욕탕… 한국의 일상을 한 입 크기 게임으로 만드는 블랑체 스튜디오.',
+   nav=['게임', '소풍말이', '스튜디오', '소식'], play='플레이',
+   kicker='BLANCHE STUDIO — SEASON 01', h1a='한 입에', h1b='한 판.',
+   sub='설치 없이, 무료로, 한 판에 1분. 김밥 한 줄 속 일곱 가게를 열었어요.',
+   cta='호떡 한 장 굽기', cta2='게임 7개 보기', badge='NEW DROP · 호떡 굽기 · ',
+   ticker=['무료', 'FREE TO PLAY', '설치 없이 바로', 'NO DOWNLOAD', '한 판 1분', 'ONE-MINUTE ROUNDS', '모바일 OK', 'TAP TO PLAY'],
+   lineup='라인업', lineup_sub='손가락 하나면 충분해요. 마음에 드는 가게부터 들어가 보세요.',
+   go='바로 플레이', next='다음 가게, 반죽 중', next_sub='소풍말이가 자리 맡아 두는 중이에요.', page='itch 페이지', newest='최신',
+   ch_kicker='MEET THE MASCOT', ch_title='소풍말이', ch_body='도시락 끝자리에 늘 남아 있는 김밥 한 조각. 풀린 김 끝으로 빈 칸을 슬쩍 밀어 주며 말해요.',
+   ch_quote='“네 몫이야.”', ch_hint='소풍말이를 다섯 번 눌러 보세요',
+   st_kicker='THE STUDIO', st_title='작게, 진하게.',
+   st_body='블랑체는 한 사람이 운영하는 게임 스튜디오예요. 퇴근길 지하철, 점심 먹고 남은 10분처럼 짧은 틈에 꺼내 먹는 게임을 만듭니다. 소재는 늘 우리 동네 — 분식집, 목욕탕, 김장하는 날.',
+   stats=[('07', '출시한 게임'), ('0원', '플레이 가격'), ('1탭', '시작까지'), ('2', '지원 언어')],
+   news='소식', news_items=[('2026.12.02', '호떡 굽기 출시', 'https://k-gamer.itch.io/hotteok-flip'), ('2026.12.02', '홈페이지 새 단장 미리보기', BASE)],
+   press='프레스킷', privacy='개인정보처리방침', card_alt='게임 장면',
+   egg='네 몫이야.', egg_sub='도시락 끝자리, 남겨 둔 한 조각.', close='닫기', postcard='postcard-ko.png'),
+ 'en': dict(lang='en', other='KO', other_href=BASE, title='One Bite, One Round · Blanche Studio',
+   desc='No install, free, one minute a round. Bite-sized games about everyday Korea — kimbap, hotteok, the neighborhood bathhouse.',
+   nav=['Games', 'Sopungmari', 'Studio', 'News'], play='Play',
+   kicker='BLANCHE STUDIO — SEASON 01', h1a='ONE BITE.', h1b='ONE ROUND.',
+   sub='No install. Free. A minute a round. Seven little shops rolled into one line of kimbap.',
+   cta='Flip a hotteok', cta2='See all 7 games', badge='NEW DROP · HOTTEOK FLIP · ',
+   ticker=['FREE TO PLAY', 'NO DOWNLOAD', 'ONE-MINUTE ROUNDS', 'TAP TO PLAY', 'KOREAN STREET FLAVOR', 'MOBILE READY'],
+   lineup='The Lineup', lineup_sub='One finger is all it takes. Walk into whichever shop looks good.',
+   go='Play now', next='NEXT SHOP IN THE OVEN', next_sub='Sopungmari is saving the spot.', page='itch page', newest='NEW',
+   ch_kicker='MEET THE MASCOT', ch_title='SOPUNGMARI', ch_body='The last slice of kimbap that’s always left in the lunchbox corner. It nudges the empty spot your way with its loose nori flap and says:',
+   ch_quote='“Saved you some.”', ch_hint='Tap Sopungmari five times',
+   st_kicker='THE STUDIO', st_title='SMALL. BOLD.',
+   st_body='Blanche is a one-person game studio. We make games for the short gaps — the subway ride home, the ten minutes after lunch. The ingredients are always local: snack bars, bathhouses, kimchi-making day.',
+   stats=[('07', 'games out'), ('$0', 'to play'), ('1 tap', 'to start'), ('2', 'languages')],
+   news='News', news_items=[('2026.12.02', 'Hotteok Flip is out', 'https://k-gamer.itch.io/hotteok-flip'), ('2026.12.02', 'New homepage preview', BASE + 'en/')],
+   press='Press kit', privacy='Privacy', card_alt='game scene',
+   egg='Saved you some.', egg_sub='The lunchbox corner, kept just for you.', close='Close', postcard='postcard-en.png'),
+}
+e = html.escape
+
+def card(g, n, t, L):
+    s = g['slug']; name, line = g[L]; kn = g['ko'][0]; en = g['en'][0]
+    tag = TAG[s][0 if L == 'ko' else 1]
+    title = f'<h3 class="kt">{e(kn)}</h3><p class="et">{e(en.upper())}</p>' if L == 'ko' else f'<h3 class="et big">{e(en.upper())}</h3><p class="kt sm" lang="ko">{e(kn)}</p>'
+    new = f'<span class="new">{t["newest"]}</span>' if n == 7 else ''
+    return f'''<article class="card{' feat' if n == 7 else ''}" style="--d:{(7-n)*60}ms">
+<a class="media" href="{g['launch']}" aria-label="{e(name)} · {t['go']}"><img loading="lazy" decoding="async" width="420" height="310" src="{ART}{s}-scene.webp" alt="{e(name)} {t['card_alt']}"><video muted playsinline loop preload="none" data-src="{ART}{s}-loop.mp4" aria-hidden="true"></video><span class="num">{n:02d}</span>{new}<span class="hov">▶ {t['go']}</span></a>
+<div class="info"><div class="meta"><span>DROP {n:02d}</span><span class="tag">{e(tag)}</span></div>{title}<p class="line">{e(line)}</p>
+<div class="acts"><a class="btn y" href="{g['launch']}">▶ {t['go']}</a><a class="btn o" href="{g['url']}" rel="noopener">{t['page']} ↗</a></div></div></article>'''
+
+FACES = ['welcome', 'joy', 'proud', 'surprise', 'relief', 'sleepy']
+
+def page(L):
+    t = T[L]; hot = next(g for g in G if g['slug'] == 'hotteok-flip')
+    cards = '\n'.join(card(g, i + 1, t, L) for i, g in reversed(list(enumerate(G)))) + f'<article class="card next" aria-label="DROP 08"><img src="{BASE}art/sleepy.svg" width="200" height="200" alt="" loading="lazy"><p class="kick">NEXT — DROP 08</p><p class="nt">{e(t["next"])}</p><p class="ns">{e(t["next_sub"])}</p></article>'
+    tick = ''.join(f'<span>{e(x)}</span><i>✳</i>' for x in t['ticker'])
+    stats = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in t['stats'])
+    news = ''.join(f'<li><time>{d}</time><a href="{h}">{e(x)} <span>↗</span></a></li>' for d, x, h in t['news_items'])
+    faces = ''.join(f'<img src="{BASE}art/{f}.svg" width="160" height="160" alt="" loading="lazy">' for f in FACES)
+    ids = ['games', 'sopungmari', 'studio', 'news']
+    nav = ''.join(f'<a href="#{i}">{e(x)}</a>' for i, x in zip(ids, t['nav']))
+    canon = 'https://qorrmdgjs-bot.github.io' + (BASE if L == 'ko' else BASE + 'en/')
+    return f'''<!doctype html><html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(t['title'])}</title><meta name="description" content="{e(t['desc'])}"><meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="{canon}"><link rel="alternate" hreflang="ko" href="https://qorrmdgjs-bot.github.io{BASE}"><link rel="alternate" hreflang="en" href="https://qorrmdgjs-bot.github.io{BASE}en/">
+<meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:image" content="https://qorrmdgjs-bot.github.io{ART}wide.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{BASE}art/joy.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="{BASE}art/welcome.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="{BASE}style.css"></head><body>
+<a class="skip" href="#games">{t['nav'][0]}</a>
+<header class="nav"><a class="logo" href="{t['other_href'] if False else (BASE if L=='ko' else BASE+'en/')}" aria-label="Blanche Studio">BLANCHE<i>/</i><small>STUDIO</small></a>
+<nav>{nav}</nav><div class="r"><a class="lang" href="{t['other_href']}" hreflang="{'en' if L=='ko' else 'ko'}">{t['other']}</a><a class="pill" href="{hot['launch']}">▶ {t['play']}</a></div></header>
+<main>
+<section class="hero"><div class="bgword" aria-hidden="true">BITE<br>SIZED</div>
+<div class="htext"><p class="kick">{t['kicker']}</p><h1><span>{e(t['h1a'])}</span><span class="out">{e(t['h1b'])}</span></h1><p class="sub">{e(t['sub'])}</p>
+<div class="ctas"><a class="btn big k" href="{hot['launch']}">▶ {e(t['cta'])}</a><a class="btn big o" href="#games">{e(t['cta2'])} ↓</a></div></div>
+<div class="hart"><button class="mascot" type="button" aria-label="Sopungmari"><img src="{BASE}art/welcome.svg" width="520" height="520" alt="" fetchpriority="high"></button>
+<svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#c">{e(t['badge']*2)}</textPath></text></svg>
+<span class="star" aria-hidden="true">✳</span></div></section>
+<div class="tick" aria-hidden="true"><div>{tick}{tick}</div></div>
+<section id="games" class="lineup"><header class="sh"><p class="kick">THE LINEUP — 07 DROPS</p><h2>{e(t['lineup'])}</h2><p>{e(t['lineup_sub'])}</p></header>
+<div class="grid">{cards}</div></section>
+<section id="sopungmari" class="char"><div class="cw"><div><p class="kick">{t['ch_kicker']}</p><h2>{e(t['ch_title'])}</h2><p class="cb">{e(t['ch_body'])}</p><p class="q">{e(t['ch_quote'])}</p><p class="hint">{e(t['ch_hint'])} ✳</p></div>
+<div class="faces">{faces}</div></div><div class="bigname" aria-hidden="true">SOPUNGMARI ✳ 소풍말이 ✳ SOPUNGMARI ✳ 소풍말이 ✳</div></section>
+<section id="studio" class="studio"><p class="kick">{t['st_kicker']}</p><h2>{e(t['st_title'])}</h2><p class="sb">{e(t['st_body'])}</p><ul class="stats">{stats}</ul></section>
+<section id="news" class="news"><h2>{e(t['news'])}</h2><ul>{news}</ul></section>
+</main>
+<footer><div class="fword" aria-hidden="true">BLANCHE</div><div class="fl"><span>© 2026 Blanche Studio</span><a href="/blanche-games/home-preview/{'en/' if L=='en' else ''}press/">{t['press']}</a><a href="/blanche-games/privacy/">{t['privacy']}</a><a href="https://k-gamer.itch.io/">itch.io ↗</a></div></footer>
+<dialog class="egg"><img src="{ART}{t['postcard']}" width="1200" height="800" alt="" loading="lazy"><p class="et">{e(t['egg'])}</p><p>{e(t['egg_sub'])}</p><form method="dialog"><button class="btn k">{t['close']}</button></form></dialog>
+<script src="{BASE}site.js" defer></script></body></html>'''
+
+(ROOT / 'index.html').write_text(page('ko'))
+(ROOT / 'en').mkdir(exist_ok=True); (ROOT / 'en' / 'index.html').write_text(page('en'))
+print('ok')
