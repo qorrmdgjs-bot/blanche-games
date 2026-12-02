@@ -3,14 +3,15 @@ import json, html, pathlib
 from content import HISTORY, TAGS, FOUNDER, COSTUMES, COSTUME_GAME, FACES as FACE_LABELS, SEC
 ROOT = pathlib.Path(__file__).parent
 G = json.load(open(ROOT.parent / 'home-preview' / 'games.json'))
-BASE = '/blanche-games/home-v2/'
+BASE = '/blanche-games/home-v2/'  # 자산 위치
+SITE = '/blanche-games/'  # 공개 주소(루트)
 ART = '/blanche-games/home-preview/art/'
 TAG = {'gimbap-guardians': ('디펜스', 'DEFENSE'), 'sonmat-scrub-house': ('힐링', 'CHILL'),
        'office-paper-toss': ('아케이드', 'ARCADE'), 'bunsikjip': ('순발력', 'REFLEX'),
        'gyeokpawang': ('벽돌깨기', 'BREAKOUT'), 'kimchi-making': ('요리', 'COOKING'),
        'hotteok-flip': ('타이밍', 'TIMING')}
 T = {
- 'ko': dict(lang='ko', other='EN', other_href=BASE + 'en/', title='한 입에 한 판 · Blanche Studio',
+ 'ko': dict(lang='ko', other='EN', other_href=SITE + 'en/', title='한 입에 한 판 · Blanche Studio',
    desc='설치 없이, 무료로, 짧게 한 판. 김밥·호떡·목욕탕… 한국의 일상을 한 입 크기 게임으로 만드는 블랑체 스튜디오.',
    nav=['게임', '소풍말이', '스튜디오', '걸어온 길'], play='호떡 굽기',
    kicker='BLANCHE STUDIO — SEASON 01', h1a='한 입에', h1b='한 판.',
@@ -27,7 +28,7 @@ T = {
    news='소식', news_items=[('2026.12.02', '호떡 굽기 출시', 'https://k-gamer.itch.io/hotteok-flip'), ('2026.12.02', '홈페이지 새 단장 미리보기', BASE)],
    press='프레스킷', privacy='개인정보처리방침', card_alt='게임 장면',
    egg='네 몫이야.', egg_sub='도시락 끝자리, 남겨 둔 한 조각.', close='닫기', postcard='postcard-ko.png'),
- 'en': dict(lang='en', other='KO', other_href=BASE, title='One Bite, One Round · Blanche Studio',
+ 'en': dict(lang='en', other='KO', other_href=SITE, title='One Bite, One Round · Blanche Studio',
    desc='No install, free, quick rounds. Bite-sized games about everyday Korea — kimbap, hotteok, the neighborhood bathhouse.',
    nav=['Games', 'Sopungmari', 'Studio', 'Story'], play='Play Hotteok Flip',
    kicker='BLANCHE STUDIO — SEASON 01', h1a='ONE BITE.', h1b='ONE ROUND.',
@@ -76,10 +77,10 @@ def page(L):
     fd = FOUNDER[L]; founder = ''.join(f'<p>{e(x)}</p>' for x in fd['body'])
     ids = ['games', 'sopungmari', 'studio', 'story']
     nav = ''.join(f'<a href="#{i}">{e(x)}</a>' for i, x in zip(ids, t['nav']))
-    canon = 'https://qorrmdgjs-bot.github.io' + (BASE if L == 'ko' else BASE + 'en/')
+    canon = 'https://qorrmdgjs-bot.github.io' + (SITE if L == 'ko' else SITE + 'en/')
     return f'''<!doctype html><html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(t['title'])}</title><meta name="description" content="{e(t['desc'])}"><meta name="theme-color" content="#0b0b0c">
-<link rel="canonical" href="{canon}"><link rel="alternate" hreflang="ko" href="https://qorrmdgjs-bot.github.io{BASE}"><link rel="alternate" hreflang="en" href="https://qorrmdgjs-bot.github.io{BASE}en/">
+<link rel="canonical" href="{canon}"><link rel="alternate" hreflang="ko" href="https://qorrmdgjs-bot.github.io{SITE}"><link rel="alternate" hreflang="en" href="https://qorrmdgjs-bot.github.io{SITE}en/">
 <meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:image" content="https://qorrmdgjs-bot.github.io{ART}wide.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}art/joy.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="{BASE}art/sopung-hotteok-640.webp" imagesrcset="{BASE}art/sopung-hotteok-640.webp 640w, {BASE}art/sopung-hotteok-1120.webp 1120w" imagesizes="(max-width:700px) 72vw, 40vw">
@@ -87,7 +88,7 @@ def page(L):
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{BASE}style.css"></head><body>
 <a class="skip" href="#games">{t['nav'][0]}</a>
-<header class="nav"><a class="logo" href="{t['other_href'] if False else (BASE if L=='ko' else BASE+'en/')}" aria-label="Blanche Studio">BLANCHE<i>/</i><small>STUDIO</small></a>
+<header class="nav"><a class="logo" href="{SITE if L=='ko' else SITE+'en/'}" aria-label="Blanche Studio">BLANCHE<i>/</i><small>STUDIO</small></a>
 <nav>{nav}</nav><div class="r"><a class="lang" href="{t['other_href']}" hreflang="{'en' if L=='ko' else 'ko'}">{t['other']}</a><a class="pill" href="{hot['launch']}">▶ {t['play']}</a></div></header>
 <main>
 <section class="hero"><div class="bgword" aria-hidden="true">BITE<br>SIZED</div>
@@ -111,6 +112,10 @@ def page(L):
 <dialog class="egg"><img src="{ART}{t['postcard']}" width="1200" height="800" alt="" loading="lazy"><p class="et">{e(t['egg'])}</p><p>{e(t['egg_sub'])}</p><form method="dialog"><button class="btn k">{t['close']}</button></form></dialog>
 <script src="{BASE}site.js" defer></script></body></html>'''
 
-(ROOT / 'index.html').write_text(page('ko'))
-(ROOT / 'en').mkdir(exist_ok=True); (ROOT / 'en' / 'index.html').write_text(page('en'))
+PUB = ROOT.parent  # 대표 승인(2026-12-02 22:24 "올려줘")으로 루트에 게시
+(PUB / 'index.html').write_text(page('ko'))
+(PUB / 'en').mkdir(exist_ok=True); (PUB / 'en' / 'index.html').write_text(page('en'))
+def moved(to): return f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={to}"><link rel="canonical" href="https://qorrmdgjs-bot.github.io{to}"><title>Blanche Studio</title><a href="{to}">Blanche Studio</a>'
+(ROOT / 'index.html').write_text(moved(SITE))
+(ROOT / 'en').mkdir(exist_ok=True); (ROOT / 'en' / 'index.html').write_text(moved(SITE + 'en/'))
 print('ok')
