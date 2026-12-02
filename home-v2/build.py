@@ -13,15 +13,15 @@ TAG = {'gimbap-guardians': ('디펜스', 'DEFENSE'), 'sonmat-scrub-house': ('힐
 T = {
  'ko': dict(lang='ko', other='EN', other_href=SITE + 'en/', title='한 입에 한 판 · Blanche Studio',
    desc='설치 없이, 무료로, 짧게 한 판. 김밥·호떡·목욕탕… 한국의 일상을 한 입 크기 게임으로 만드는 블랑체 스튜디오.',
-   nav=['게임', '소풍말이', '스튜디오', '걸어온 길'], play='호떡 굽기',
+   nav=['게임', '바비', '스튜디오', '걸어온 길'], play='호떡 굽기',
    kicker='BLANCHE STUDIO — SEASON 01', h1a='한 입에', h1b='한 판.',
    sub='호떡도 굽고, 개미한테서 김밥도 지켜요. 일곱 게임 모두 설치 없이 무료로 즐겨요.',
    cta='호떡 한 장 굽기', cta2='게임 7개 보기', badge='NEW DROP · 호떡 굽기 · ',
    ticker=['무료', 'FREE TO PLAY', '설치 없이 바로', 'NO DOWNLOAD', '짧게 한 판', 'QUICK ROUNDS', '모바일 OK', 'TAP TO PLAY'],
    lineup='라인업', lineup_sub='손가락 하나면 충분해요. 마음에 드는 가게부터 들어가 보세요.',
-   go='바로 플레이', next='다음 가게, 반죽 중', next_sub='소풍말이가 자리 맡아 두는 중이에요.', page='itch 페이지', newest='최신',
-   ch_kicker='MEET THE MASCOT', ch_title='소풍말이', ch_body='도시락 끝자리에 늘 남아 있는 김밥 한 조각. 풀린 김 끝으로 빈 칸을 슬쩍 밀어 주며 말해요.',
-   ch_quote='“네 몫이야.”', ch_hint='소풍말이를 다섯 번 눌러 보세요',
+   go='바로 플레이', next='다음 가게, 반죽 중', next_sub='바비가 자리 맡아 두는 중이에요.', page='itch 페이지', newest='최신',
+   ch_kicker='MEET THE MASCOT', ch_title='김바비', ch_body='김밥의 ‘밥’에서 태어난 이름, 김바비. 친구들은 그냥 ‘바비’라고 불러요. 도시락 끝자리에 늘 남아 있는 김밥 한 조각인데, 풀린 김 끝으로 빈 칸을 슬쩍 밀어 주며 말해요.',
+   ch_quote='“네 몫이야.”', ch_hint='바비를 다섯 번 눌러 보세요',
    st_kicker='THE STUDIO', st_title='작게, 진하게.',
    st_body='블랑체는 한 사람이 운영하는 게임 스튜디오예요. 퇴근길 지하철, 점심 먹고 남은 10분처럼 짧은 틈에 꺼내 먹는 게임을 만듭니다. 소재는 늘 우리 동네 — 분식집, 목욕탕, 김장하는 날.',
    stats=[('07', '출시한 게임'), ('0원', '플레이 가격'), ('1탭', '시작까지'), ('2', '지원 언어')],
@@ -30,15 +30,15 @@ T = {
    egg='네 몫이야.', egg_sub='도시락 끝자리, 남겨 둔 한 조각.', close='닫기', postcard='postcard-ko.png'),
  'en': dict(lang='en', other='KO', other_href=SITE, title='One Bite, One Round · Blanche Studio',
    desc='No install, free, quick rounds. Bite-sized games about everyday Korea — kimbap, hotteok, the neighborhood bathhouse.',
-   nav=['Games', 'Sopungmari', 'Studio', 'Story'], play='Play Hotteok Flip',
+   nav=['Games', 'Babi', 'Studio', 'Story'], play='Play Hotteok Flip',
    kicker='BLANCHE STUDIO — SEASON 01', h1a='ONE BITE.', h1b='ONE ROUND.',
    sub='Flip hotteok, defend your picnic, and try five more free games. No download needed.',
    cta='Flip a hotteok', cta2='See all 7 games', badge='NEW DROP · HOTTEOK FLIP · ',
    ticker=['FREE TO PLAY', 'NO DOWNLOAD', 'QUICK ROUNDS', 'TAP TO PLAY', 'KOREAN STREET FLAVOR', 'MOBILE READY'],
    lineup='The Lineup', lineup_sub='One finger is all it takes. Walk into whichever shop looks good.',
-   go='Play now', next='NEXT SHOP IN THE OVEN', next_sub='Sopungmari is saving the spot.', page='itch page', newest='NEW',
-   ch_kicker='MEET THE MASCOT', ch_title='SOPUNGMARI', ch_body='The last slice of kimbap that’s always left in the lunchbox corner. It nudges the empty spot your way with its loose nori flap and says:',
-   ch_quote='“Saved you some.”', ch_hint='Tap Sopungmari five times',
+   go='Play now', next='NEXT SHOP IN THE OVEN', next_sub='Babi is saving the spot.', page='itch page', newest='NEW',
+   ch_kicker='MEET THE MASCOT', ch_title='KIM BABI', ch_body='Named after the “bap” (rice) in kimbap — friends just call it Babi. The last slice of kimbap that’s always left in the lunchbox corner. It nudges the empty spot your way with its loose nori flap and says:',
+   ch_quote='“Saved you some.”', ch_hint='Tap Babi five times',
    st_kicker='THE STUDIO', st_title='SMALL. BOLD.',
    st_body='Blanche is a one-person game studio. We make games for the short gaps — the subway ride home, the ten minutes after lunch. The ingredients are always local: snack bars, bathhouses, kimchi-making day.',
    stats=[('07', 'games out'), ('$0', 'to play'), ('1 tap', 'to start'), ('2', 'languages')],
@@ -75,7 +75,7 @@ def page(L):
         return f'<li class="h-{tg.lower()}"><time>{d}</time><div><span class="htag">{e(lab)}</span><h3>{e(kt if ko else et)}</h3><p>{e(kb if ko else eb)}</p>{link}</div></li>'
     story = ''.join(hrow(h) for h in HISTORY)
     fd = FOUNDER[L]; founder = ''.join(f'<p>{e(x)}</p>' for x in fd['body'])
-    ids = ['games', 'sopungmari', 'studio', 'story']
+    ids = ['games', 'babi', 'studio', 'story']
     nav = ''.join(f'<a href="#{i}">{e(x)}</a>' for i, x in zip(ids, t['nav']))
     canon = 'https://qorrmdgjs-bot.github.io' + (SITE if L == 'ko' else SITE + 'en/')
     return f'''<!doctype html><html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -94,16 +94,16 @@ def page(L):
 <section class="hero"><div class="bgword" aria-hidden="true">BITE<br>SIZED</div>
 <div class="htext"><p class="kick">{t['kicker']}</p><h1><span>{e(t['h1a'])}</span><span class="out">{e(t['h1b'])}</span></h1><p class="sub">{e(t['sub'])}</p>
 <div class="ctas"><a class="btn big k" href="{hot['launch']}">▶ {e(t['cta'])}</a><a class="btn big o" href="#games">{e(t['cta2'])} ↓</a></div></div>
-<div class="hart"><button class="mascot" type="button" aria-label="Sopungmari"><img src="{BASE}art/sopung-hotteok-640.webp" srcset="{BASE}art/sopung-hotteok-640.webp 640w, {BASE}art/sopung-hotteok-1120.webp 1120w" sizes="(max-width:700px) 72vw, 40vw" width="640" height="640" alt="" fetchpriority="high"></button>
+<div class="hart"><button class="mascot" type="button" aria-label="Kim Babi"><img src="{BASE}art/sopung-hotteok-640.webp" srcset="{BASE}art/sopung-hotteok-640.webp 640w, {BASE}art/sopung-hotteok-1120.webp 1120w" sizes="(max-width:700px) 72vw, 40vw" width="640" height="640" alt="" fetchpriority="high"></button>
 <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#c">{e(t['badge']*2)}</textPath></text></svg>
 <span class="star" aria-hidden="true">✳</span></div></section>
 <div class="tick" aria-hidden="true"><div>{tick}{tick}</div></div>
 <section id="games" class="lineup"><header class="sh"><p class="kick">THE LINEUP — 07 DROPS</p><h2>{e(t['lineup'])}</h2><p>{e(t['lineup_sub'])}</p></header>
 <div class="grid">{cards}</div></section>
-<section id="sopungmari" class="char"><div class="cw"><div><p class="kick">{t['ch_kicker']}</p><h2>{e(t['ch_title'])}</h2><p class="cb">{e(t['ch_body'])}</p><p class="q">{e(t['ch_quote'])}</p><p class="hint">{e(t['ch_hint'])} ✳</p></div>
+<section id="babi" class="char"><div class="cw"><div><p class="kick">{t['ch_kicker']}</p><h2>{e(t['ch_title'])}</h2><p class="cb">{e(t['ch_body'])}</p><p class="q">{e(t['ch_quote'])}</p><p class="hint">{e(t['ch_hint'])} ✳</p></div>
 <div><img class="chero" src="{BASE}art/welcome.svg" width="400" height="400" alt="" loading="lazy"></div></div>
 <div class="ward"><header><p class="kick">{s2['ward_kick']}</p><h3>{e(s2['ward'])}</h3><p>{e(s2['ward_sub'])}</p></header><div class="fits">{ward}</div></div>
-<div class="facewrap"><p class="kick">{e(s2['faces'])} — 10 MOODS</p><div class="faces">{faces}</div></div><div class="bigname" aria-hidden="true">SOPUNGMARI ✳ 소풍말이 ✳ SOPUNGMARI ✳ 소풍말이 ✳</div></section>
+<div class="facewrap"><p class="kick">{e(s2['faces'])} — 10 MOODS</p><div class="faces">{faces}</div></div><div class="bigname" aria-hidden="true">KIM BABI ✳ 김바비 ✳ BABI ✳ 바비 ✳ KIM BABI ✳ 김바비 ✳</div></section>
 <section id="studio" class="studio"><p class="kick">{t['st_kicker']}</p><h2>{e(t['st_title'])}</h2><p class="sb">{e(t['st_body'])}</p><ul class="stats">{stats}</ul>
 <figure class="founder"><div class="fq"><p class="kick">{fd['kicker']}</p><h3>{e(fd['title'])}</h3></div><blockquote>{founder}<p class="fsign">— {e(fd["sign"])}</p></blockquote></figure></section>
 <section id="story" class="story"><header class="sh"><p class="kick">{s2['story_kick']}</p><h2>{e(s2['story'])}</h2><p>{e(s2['story_sub'])}</p></header><ol class="tl">{story}</ol></section>
