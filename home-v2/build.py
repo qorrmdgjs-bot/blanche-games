@@ -54,9 +54,9 @@ def card(g, n, t, L):
     title = f'<h3 class="kt">{e(kn)}</h3><p class="et">{e(en.upper())}</p>' if L == 'ko' else f'<h3 class="et big">{e(en.upper())}</h3><p class="kt sm" lang="ko">{e(kn)}</p>'
     new = f'<span class="new">{t["newest"]}</span>' if n == 7 else ''
     return f'''<article class="card{' feat' if n == 7 else ''}" style="--d:{(7-n)*60}ms">
-<a class="media" href="{g['launch']}" aria-label="{e(name)} · {t['go']}"><img loading="lazy" decoding="async" width="420" height="310" src="{ART}{s}-scene.webp" alt="{e(name)} {t['card_alt']}"><video muted playsinline loop preload="none" data-src="{ART}{s}-loop.mp4" aria-hidden="true"></video><span class="num">{n:02d}</span>{new}<span class="hov">▶ {t['go']}</span></a>
+<a class="media" href="{g['url']}" aria-label="{e(name)} · {t['go']}"><img loading="lazy" decoding="async" width="420" height="310" src="{ART}{s}-scene.webp" alt="{e(name)} {t['card_alt']}"><video muted playsinline loop preload="none" data-src="{ART}{s}-loop.mp4" aria-hidden="true"></video><span class="num">{n:02d}</span>{new}<span class="hov">▶ {t['go']}</span></a>
 <div class="info"><div class="meta"><span>DROP {n:02d}</span><span class="tag">{e(tag)}</span></div>{title}<p class="line">{e(line)}</p>
-<div class="acts"><a class="btn y" href="{g['launch']}">▶ {t['go']}</a><a class="btn o" href="{g['url']}" rel="noopener">{t['page']} ↗</a></div></div></article>'''
+<div class="acts"><a class="btn y" href="{g['url']}">▶ {t['go']}</a></div></div></article>'''
 
 FACES = ['welcome', 'joy', 'proud', 'surprise', 'relief', 'sleepy']
 
@@ -67,7 +67,7 @@ def page(L):
     stats = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in t['stats'])
     s2 = SEC[L]; ko = L == 'ko'; gl = {g['slug']: g for g in G}
     faces = ''.join(f'<figure><img src="{BASE}art/{f}.svg" width="160" height="160" alt="" loading="lazy"><figcaption>{e(a if ko else b)}</figcaption></figure>' for f, a, b in FACE_LABELS)
-    ward = ''.join(f'''<a class="fit" href="{gl[COSTUME_GAME[f]]['launch']}" style="--d:{i*50}ms"><span class="fimg"><img src="{BASE}art/{f}" width="400" height="400" alt="" loading="lazy"></span><b>{e(kn if ko else en)}</b><span class="fl2">{e(kl if ko else el)}</span><span class="fg">{e(gl[COSTUME_GAME[f]][L][0])} ▶</span></a>''' for i, (f, kn, kl, en, el) in enumerate(COSTUMES))
+    ward = ''.join(f'''<a class="fit" href="{gl[COSTUME_GAME[f]]['url']}" style="--d:{i*50}ms"><span class="fimg"><img src="{BASE}art/{f}" width="400" height="400" alt="" loading="lazy"></span><b>{e(kn if ko else en)}</b><span class="fl2">{e(kl if ko else el)}</span><span class="fg">{e(gl[COSTUME_GAME[f]][L][0])} ▶</span></a>''' for i, (f, kn, kl, en, el) in enumerate(COSTUMES))
     def hrow(h):
         d, tg, kt, kb, et, eb, href = h
         lab = TAGS[tg][0 if ko else 1]
@@ -89,11 +89,11 @@ def page(L):
 <link rel="stylesheet" href="{BASE}style.css"></head><body>
 <a class="skip" href="#games">{t['nav'][0]}</a>
 <header class="nav"><a class="logo" href="{SITE if L=='ko' else SITE+'en/'}" aria-label="Blanche Studio">BLANCHE<i>/</i><small>STUDIO</small></a>
-<nav>{nav}</nav><div class="r"><a class="lang" href="{t['other_href']}" hreflang="{'en' if L=='ko' else 'ko'}">{t['other']}</a><a class="pill" href="{hot['launch']}">▶ {t['play']}</a></div></header>
+<nav>{nav}</nav><div class="r"><a class="lang" href="{t['other_href']}" hreflang="{'en' if L=='ko' else 'ko'}">{t['other']}</a><a class="pill" href="{hot['url']}">▶ {t['play']}</a></div></header>
 <main>
 <section class="hero"><div class="bgword" aria-hidden="true">BITE<br>SIZED</div>
 <div class="htext"><p class="kick">{t['kicker']}</p><h1><span>{e(t['h1a'])}</span><span class="out">{e(t['h1b'])}</span></h1><p class="sub">{e(t['sub'])}</p>
-<div class="ctas"><a class="btn big k" href="{hot['launch']}">▶ {e(t['cta'])}</a><a class="btn big o" href="#games">{e(t['cta2'])} ↓</a></div></div>
+<div class="ctas"><a class="btn big k" href="{hot['url']}">▶ {e(t['cta'])}</a><a class="btn big o" href="#games">{e(t['cta2'])} ↓</a></div></div>
 <div class="hart"><button class="mascot" type="button" aria-label="Kim Babi"><img src="{BASE}art/sopung-hotteok-640.webp" srcset="{BASE}art/sopung-hotteok-640.webp 640w, {BASE}art/sopung-hotteok-1120.webp 1120w" sizes="(max-width:700px) 72vw, 40vw" width="640" height="640" alt="" fetchpriority="high"></button>
 <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#c">{e(t['badge']*2)}</textPath></text></svg>
 <span class="star" aria-hidden="true">✳</span></div></section>
