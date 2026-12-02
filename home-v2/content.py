@@ -1,0 +1,49 @@
+# 연혁·대표 소개·캐릭터 문구 (KO/EN). 날짜는 한국 시간, itch 공개일은 itch 페이지 기준.
+IT = 'https://k-gamer.itch.io/'
+HISTORY = [  # (날짜, 분류, ko 제목, ko 본문, en 제목, en 본문, 링크)
+ ('2026.12.02', 'GAME', '일곱 번째 게임 「호떡 굽기」', '반죽을 꾹 누르고 노릇해지면 뒤집는 75초 철판 게임. 소풍말이가 호떡을 건네며 새 홈페이지 첫 화면도 맡았어요.', 'Game #7: Hotteok Flip', 'Press, wait for golden, flip. A 75-second griddle game — and Sopungmari now greets you on our homepage with one in hand.', IT + 'hotteok-flip'),
+ ('2026.12.02', 'STORE', '마이크로소프트 스토어 심사 시작', '김밥 가디언즈와 목욕탕 때밀이를 윈도우용으로 포장해 MS 스토어에 제출했어요. 지금 심사를 받고 있어요.', 'Microsoft Store review', 'Gimbap Guardians and Korean Body Scrub were packaged for Windows and submitted. Both are in certification now.', None),
+ ('2026.11.30', 'CHARACTER', '브랜드 캐릭터 「소풍말이」 탄생', '도시락 끝자리에 남은 김밥 한 조각. “네 몫이야.” 하고 빈 칸을 밀어 주는 친구가 블랑체의 얼굴이 됐어요.', 'Meet Sopungmari', 'The last slice of kimbap in the lunchbox corner — the one that says “Saved you some.” — became the face of Blanche.', '#sopungmari'),
+ ('2026.11.25', 'GAME', '「격파왕」 · 「김치 만들기」 동시 출시', '송판 깨는 벽돌깨기와 할머니랑 하는 김장. 하루에 두 가게를 열었어요.', 'Board Breaker + Kimchi Making', 'A taekwondo-board breakout and a kimchi day with Grandma. Two shops opened on the same night.', IT + 'gyeokpawang'),
+ ('2026.11.24', 'GAME', '네 번째 게임 「분식집」', '“늘 먹던 걸로요.” 단골 메뉴를 기억해 내는 순발력 게임.', 'Game #4: Korean Snack Bar', '“The usual, please.” A quick-reflex game about remembering your regulars.', IT + 'bunsikjip'),
+ ('2026.11.24', 'STORE', '토스 앱인토스 검토 요청', '토스 앱 안에서도 우리 게임을 만날 수 있도록 앱인토스에 등록하고 검토를 요청했어요.', 'Apps in Toss review', 'We registered with Apps in Toss so our games can live inside the Toss app, and asked for review.', None),
+ ('2026.11.22', 'GAME', '세 번째 게임 「목욕탕 때밀이」', '단골손님 등을 천천히 밀고, 쉬는 시간엔 맥반석 달걀. 동네 목욕탕을 그대로 옮겼어요.', 'Game #3: Korean Body Scrub', 'A slow, gentle scrub for a regular — and a baked egg on your break. The neighborhood bathhouse, as it is.', IT + 'sonmat-scrub-house'),
+ ('2026.11.15', 'GAME', '두 번째 게임 「칼퇴 슛」', '오늘 일은 여기까지. 구긴 종이를 휴지통에 던지는, 퇴근 직전의 그 기분.', 'Game #2: Clock-Out Toss', 'That’s it for today. Toss the crumpled paper into the bin — the feeling right before you clock out.', IT + 'office-paper-toss'),
+ ('2026.11.08', 'STORE', '원스토어 원플레이 입점', '김밥 가디언즈가 원스토어 원플레이에서 판매를 시작했어요. 처음으로 itch 밖 스토어에 나갔어요.', 'ONE store OnePlay', 'Gimbap Guardians went on sale on ONE store’s OnePlay — our first store beyond itch.io.', None),
+ ('2026.11.03', 'STUDIO', '첫 거절, 그리고 다짐', '한 게임 포털에서 “전반적인 품질이 부족하다”는 답을 받았어요. 그날부터 출시 전 터치감·완주·마감을 꼭 점검하기로 했어요.', 'First rejection, first promise', 'A game portal told us the overall quality wasn’t there yet. Since that day, every release gets checked for touch feel, completion and polish.', None),
+ ('2026.11.02', 'STUDIO', '사업자 등록', '게임 개발 업종으로 사업자 등록을 마쳤어요. 블랑체가 정식 회사가 됐어요.', 'Officially a company', 'Registered as a game development business. Blanche became a real company.', None),
+ ('2026.11.01', 'STUDIO', '블랑체 스튜디오 시작', '“바쁜 사람들이 잠깐 웃고 갈 수 있는 게임을 만들자.” 대표 한 사람이 작은 게임 회사를 시작했어요.', 'Blanche Studio begins', '“Let’s make games busy people can smile at for a minute.” One founder started a tiny game company.', None),
+ ('2026.10.31', 'GAME', '첫 게임 「김밥 가디언즈」 itch.io 공개', '개미떼로부터 소풍 김밥을 지키는 타워디펜스. 모든 이야기는 이 김밥 한 줄에서 시작됐어요.', 'Game #1: Gimbap Guardians on itch.io', 'A tower defense about saving your picnic kimbap from ants. Everything started with this one roll.', IT + 'gimbap-guardians'),
+]
+TAGS = {'GAME': ('출시', 'RELEASE'), 'STORE': ('스토어', 'STORE'), 'CHARACTER': ('캐릭터', 'CHARACTER'), 'STUDIO': ('스튜디오', 'STUDIO')}
+FOUNDER = {
+ 'ko': dict(kicker='FROM THE FOUNDER', title='한 판의 쉼표.',
+   body=['출근길 지하철 몇 정거장, 점심 먹고 남은 10분, 퇴근 버스를 기다리는 시간. 하루 중 숨 돌릴 틈은 생각보다 짧아요.',
+         '그 짧은 틈에 피식 웃고, 다시 하루로 돌아갈 수 있는 게임이 있으면 좋겠다고 생각했어요. 설치도, 결제도, 긴 설명도 없이요.',
+         '블랑체는 그 마음으로 시작했습니다. 많은 직장인과 바쁜 사람들이 가볍게 한 판 하고, “나도 이거 해 봤는데” 하며 웃을 수 있는 동네 이야기를 계속 만들게요.'],
+   sign='블랑체 스튜디오 대표 백승헌'),
+ 'en': dict(kicker='FROM THE FOUNDER', title='A COMMA IN YOUR DAY.',
+   body=['A few subway stops on the way in. Ten minutes left after lunch. The wait for the bus home. The breaks in a day are shorter than we think.',
+         'I wanted games you could smile at in those little gaps, then get back to your day. No install, no payment, no long tutorial.',
+         'That’s why I started Blanche. I want office workers and busy people everywhere to play a quick round — and keep making little neighborhood stories that make you go, “I’ve been there.”'],
+   sign='Brad Baek, Founder, Blanche Studio'),
+}
+COSTUMES = [  # (파일, ko 이름, ko 한 줄, en 이름, en 한 줄)
+ ('sopung-hotteok-640.webp', '호떡집 소풍말이', '갓 구운 호떡, 뜨거우니까 조심!', 'Hotteok stand', 'Fresh off the griddle. Careful, it’s hot!'),
+ ('sp-bath.svg', '목욕탕 소풍말이', '양머리 수건은 국룰, 초록 때밀이 타월은 필수.', 'Bathhouse', 'Towel sheep-ears on, green scrub mitt ready.'),
+ ('sp-picnic.svg', '소풍 소풍말이', '체크 돗자리 펴고, 밀짚모자 쓰고. 이름값 하는 날.', 'Picnic day', 'Checkered mat, straw hat. Living up to the name.'),
+ ('sp-break.svg', '격파왕 소풍말이', '머리띠 질끈. 송판 한 장 더 깨면 다음 띠!', 'Board breaker', 'Headband tied. One more board to the next belt!'),
+ ('sp-kimchi.svg', '김장 소풍말이', '빨간 고무장갑 끼고 배추 네 포기 완료.', 'Kimchi day', 'Red rubber gloves on, four cabbages done.'),
+ ('sp-office.svg', '칼퇴 소풍말이', '넥타이 느슨하게, 오늘 일은 여기까지.', 'Clock-out', 'Tie loosened. That’s it for today.'),
+ ('sp-snack.svg', '분식집 소풍말이', '떡꼬치 들고 깜짝. “이거 제 거 맞죠?”', 'Snack bar', 'Rice-cake skewer in hand. “Is this mine?”'),
+]
+FACES = [('welcome', '반가워', 'Hi!'), ('joy', '신나', 'Yay'), ('proud', '뿌듯', 'Proud'), ('surprise', '깜짝', 'Whoa'), ('relief', '휴', 'Phew'),
+         ('sleepy', '졸려', 'Sleepy'), ('tears', '울컥', 'Teary'), ('anger', '부글', 'Grr'), ('fluster', '당황', 'Uh-oh'), ('rest', '쉬는 중', 'Resting')]
+COSTUME_GAME = {'sopung-hotteok-640.webp': 'hotteok-flip', 'sp-bath.svg': 'sonmat-scrub-house', 'sp-picnic.svg': 'gimbap-guardians', 'sp-break.svg': 'gyeokpawang',
+                'sp-kimchi.svg': 'kimchi-making', 'sp-office.svg': 'office-paper-toss', 'sp-snack.svg': 'bunsikjip'}
+SEC = {'ko': dict(story_kick='OUR STORY — SINCE 2026.10', story='걸어온 길', story_sub='김밥 한 줄에서 시작해 일곱 번째 가게까지. 블랑체가 지나온 날들이에요.',
+                  ward_kick='THE WARDROBE', ward='일곱 가게의 소풍말이', ward_sub='게임마다 옷을 갈아입고 출근해요. 눌러서 그 가게로 가 보세요.',
+                  faces='표정 모음', story_go='보기'),
+       'en': dict(story_kick='OUR STORY — SINCE 2026.10', story='Our Story', story_sub='From one roll of kimbap to our seventh shop. Every step so far.',
+                  ward_kick='THE WARDROBE', ward='Seven Shops, Seven Fits', ward_sub='Sopungmari changes outfits for every game. Tap one to visit that shop.',
+                  faces='Faces', story_go='See')}

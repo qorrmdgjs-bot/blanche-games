@@ -1,5 +1,6 @@
 # home-v2 생성기: python3 build.py  →  index.html, en/index.html
 import json, html, pathlib
+from content import HISTORY, TAGS, FOUNDER, COSTUMES, COSTUME_GAME, FACES as FACE_LABELS, SEC
 ROOT = pathlib.Path(__file__).parent
 G = json.load(open(ROOT.parent / 'home-preview' / 'games.json'))
 BASE = '/blanche-games/home-v2/'
@@ -11,7 +12,7 @@ TAG = {'gimbap-guardians': ('디펜스', 'DEFENSE'), 'sonmat-scrub-house': ('힐
 T = {
  'ko': dict(lang='ko', other='EN', other_href=BASE + 'en/', title='한 입에 한 판 · Blanche Studio',
    desc='설치 없이, 무료로, 짧게 한 판. 김밥·호떡·목욕탕… 한국의 일상을 한 입 크기 게임으로 만드는 블랑체 스튜디오.',
-   nav=['게임', '소풍말이', '스튜디오', '소식'], play='호떡 굽기',
+   nav=['게임', '소풍말이', '스튜디오', '걸어온 길'], play='호떡 굽기',
    kicker='BLANCHE STUDIO — SEASON 01', h1a='한 입에', h1b='한 판.',
    sub='호떡도 굽고, 개미한테서 김밥도 지켜요. 일곱 게임 모두 설치 없이 무료로 즐겨요.',
    cta='호떡 한 장 굽기', cta2='게임 7개 보기', badge='NEW DROP · 호떡 굽기 · ',
@@ -28,7 +29,7 @@ T = {
    egg='네 몫이야.', egg_sub='도시락 끝자리, 남겨 둔 한 조각.', close='닫기', postcard='postcard-ko.png'),
  'en': dict(lang='en', other='KO', other_href=BASE, title='One Bite, One Round · Blanche Studio',
    desc='No install, free, quick rounds. Bite-sized games about everyday Korea — kimbap, hotteok, the neighborhood bathhouse.',
-   nav=['Games', 'Sopungmari', 'Studio', 'News'], play='Play Hotteok Flip',
+   nav=['Games', 'Sopungmari', 'Studio', 'Story'], play='Play Hotteok Flip',
    kicker='BLANCHE STUDIO — SEASON 01', h1a='ONE BITE.', h1b='ONE ROUND.',
    sub='Flip hotteok, defend your picnic, and try five more free games. No download needed.',
    cta='Flip a hotteok', cta2='See all 7 games', badge='NEW DROP · HOTTEOK FLIP · ',
@@ -63,9 +64,17 @@ def page(L):
     cards = '\n'.join(card(g, i + 1, t, L) for i, g in reversed(list(enumerate(G)))) + f'<article class="card next" aria-label="DROP 08"><img src="{BASE}art/sleepy.svg" width="200" height="200" alt="" loading="lazy"><p class="kick">NEXT — DROP 08</p><p class="nt">{e(t["next"])}</p><p class="ns">{e(t["next_sub"])}</p></article>'
     tick = ''.join(f'<span>{e(x)}</span><i>✳</i>' for x in t['ticker'])
     stats = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in t['stats'])
-    news = ''.join(f'<li><time>{d}</time><a href="{h}">{e(x)} <span>↗</span></a></li>' for d, x, h in t['news_items'])
-    faces = ''.join(f'<img src="{BASE}art/{f}.svg" width="160" height="160" alt="" loading="lazy">' for f in FACES)
-    ids = ['games', 'sopungmari', 'studio', 'news']
+    s2 = SEC[L]; ko = L == 'ko'; gl = {g['slug']: g for g in G}
+    faces = ''.join(f'<figure><img src="{BASE}art/{f}.svg" width="160" height="160" alt="" loading="lazy"><figcaption>{e(a if ko else b)}</figcaption></figure>' for f, a, b in FACE_LABELS)
+    ward = ''.join(f'''<a class="fit" href="{gl[COSTUME_GAME[f]]['launch']}" style="--d:{i*50}ms"><span class="fimg"><img src="{BASE}art/{f}" width="400" height="400" alt="" loading="lazy"></span><b>{e(kn if ko else en)}</b><span class="fl2">{e(kl if ko else el)}</span><span class="fg">{e(gl[COSTUME_GAME[f]][L][0])} ▶</span></a>''' for i, (f, kn, kl, en, el) in enumerate(COSTUMES))
+    def hrow(h):
+        d, tg, kt, kb, et, eb, href = h
+        lab = TAGS[tg][0 if ko else 1]
+        link = f'<a class="hgo" href="{href}">{s2["story_go"]} {"↓" if href.startswith("#") else "↗"}</a>' if href else ''
+        return f'<li class="h-{tg.lower()}"><time>{d}</time><div><span class="htag">{e(lab)}</span><h3>{e(kt if ko else et)}</h3><p>{e(kb if ko else eb)}</p>{link}</div></li>'
+    story = ''.join(hrow(h) for h in HISTORY)
+    fd = FOUNDER[L]; founder = ''.join(f'<p>{e(x)}</p>' for x in fd['body'])
+    ids = ['games', 'sopungmari', 'studio', 'story']
     nav = ''.join(f'<a href="#{i}">{e(x)}</a>' for i, x in zip(ids, t['nav']))
     canon = 'https://qorrmdgjs-bot.github.io' + (BASE if L == 'ko' else BASE + 'en/')
     return f'''<!doctype html><html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -91,9 +100,12 @@ def page(L):
 <section id="games" class="lineup"><header class="sh"><p class="kick">THE LINEUP — 07 DROPS</p><h2>{e(t['lineup'])}</h2><p>{e(t['lineup_sub'])}</p></header>
 <div class="grid">{cards}</div></section>
 <section id="sopungmari" class="char"><div class="cw"><div><p class="kick">{t['ch_kicker']}</p><h2>{e(t['ch_title'])}</h2><p class="cb">{e(t['ch_body'])}</p><p class="q">{e(t['ch_quote'])}</p><p class="hint">{e(t['ch_hint'])} ✳</p></div>
-<div class="faces">{faces}</div></div><div class="bigname" aria-hidden="true">SOPUNGMARI ✳ 소풍말이 ✳ SOPUNGMARI ✳ 소풍말이 ✳</div></section>
-<section id="studio" class="studio"><p class="kick">{t['st_kicker']}</p><h2>{e(t['st_title'])}</h2><p class="sb">{e(t['st_body'])}</p><ul class="stats">{stats}</ul></section>
-<section id="news" class="news"><h2>{e(t['news'])}</h2><ul>{news}</ul></section>
+<div><img class="chero" src="{BASE}art/welcome.svg" width="400" height="400" alt="" loading="lazy"></div></div>
+<div class="ward"><header><p class="kick">{s2['ward_kick']}</p><h3>{e(s2['ward'])}</h3><p>{e(s2['ward_sub'])}</p></header><div class="fits">{ward}</div></div>
+<div class="facewrap"><p class="kick">{e(s2['faces'])} — 10 MOODS</p><div class="faces">{faces}</div></div><div class="bigname" aria-hidden="true">SOPUNGMARI ✳ 소풍말이 ✳ SOPUNGMARI ✳ 소풍말이 ✳</div></section>
+<section id="studio" class="studio"><p class="kick">{t['st_kicker']}</p><h2>{e(t['st_title'])}</h2><p class="sb">{e(t['st_body'])}</p><ul class="stats">{stats}</ul>
+<figure class="founder"><div class="fq"><p class="kick">{fd['kicker']}</p><h3>{e(fd['title'])}</h3></div><blockquote>{founder}<p class="fsign">— {e(fd["sign"])}</p></blockquote></figure></section>
+<section id="story" class="story"><header class="sh"><p class="kick">{s2['story_kick']}</p><h2>{e(s2['story'])}</h2><p>{e(s2['story_sub'])}</p></header><ol class="tl">{story}</ol></section>
 </main>
 <footer><div class="fword" aria-hidden="true">BLANCHE</div><div class="fl"><span>© 2026 Blanche Studio</span><a href="/blanche-games/home-preview/{'en/' if L=='en' else ''}press/">{t['press']}</a><a href="/blanche-games/privacy/">{t['privacy']}</a><a href="https://k-gamer.itch.io/">itch.io ↗</a></div></footer>
 <dialog class="egg"><img src="{ART}{t['postcard']}" width="1200" height="800" alt="" loading="lazy"><p class="et">{e(t['egg'])}</p><p>{e(t['egg_sub'])}</p><form method="dialog"><button class="btn k">{t['close']}</button></form></dialog>
