@@ -1,6 +1,7 @@
 # 연혁·대표 소개·캐릭터 문구 (KO/EN). 날짜는 한국 시간, itch 공개일은 itch 페이지 기준.
 IT = 'https://k-gamer.itch.io/'
 HISTORY = [  # (날짜, 분류, ko 제목, ko 본문, en 제목, en 본문, 링크)
+ ('2026.12.03', 'UPDATE', '「호떡 굽기」 철판 네 개로', '손님 줄이 길어지면 철판이 셋, 넷으로 늘어나요. 폰을 눕혀 가로로도 하고, 뒤집을 때마다 손끝에 ‘톡’ 진동이 와요.', 'Hotteok Flip: up to four griddles', 'When the line gets long, a third and fourth griddle open up. Play sideways on your phone, and feel a little tap every time you flip.', IT + 'hotteok-flip'),
  ('2026.12.02', 'GAME', '일곱 번째 게임 「호떡 굽기」', '반죽을 꾹 누르고 노릇해지면 뒤집는 75초 철판 게임. 바비가 호떡을 건네며 새 홈페이지 첫 화면도 맡았어요.', 'Game #7: Hotteok Flip', 'Press, wait for golden, flip. A 75-second griddle game — and Babi now greets you on our homepage with one in hand.', IT + 'hotteok-flip'),
  ('2026.12.02', 'STORE', '마이크로소프트 스토어 심사 시작', '김밥 가디언즈와 목욕탕 때밀이를 윈도우용으로 포장해 MS 스토어에 제출했어요. 지금 심사를 받고 있어요.', 'Microsoft Store review', 'Gimbap Guardians and Korean Body Scrub were packaged for Windows and submitted. Both are in certification now.', None),
  ('2026.11.30', 'CHARACTER', '김밥 캐릭터 「김바비」 탄생', '김밥의 ‘밥’에서 이름을 딴 김밥 한 조각, 바비. 도시락 끝자리에서 “네 몫이야.” 하고 빈 칸을 밀어 주는 친구가 블랑체의 얼굴이 됐어요.', 'Meet Kim Babi', 'A slice of kimbap named after the “bap” (rice) in kimbap. The last piece in the lunchbox corner — the one that says “Saved you some.” — became the face of Blanche.', '#babi'),
@@ -15,7 +16,7 @@ HISTORY = [  # (날짜, 분류, ko 제목, ko 본문, en 제목, en 본문, 링�
  ('2026.11.01', 'STUDIO', '블랑체 스튜디오 시작', '“바쁜 사람들이 잠깐 웃고 갈 수 있는 게임을 만들자.” 대표 한 사람이 작은 게임 회사를 시작했어요.', 'Blanche Studio begins', '“Let’s make games busy people can smile at for a minute.” One founder started a tiny game company.', None),
  ('2026.10.31', 'GAME', '첫 게임 「김밥 가디언즈」 itch.io 공개', '개미떼로부터 소풍 김밥을 지키는 타워디펜스. 모든 이야기는 이 김밥 한 줄에서 시작됐어요.', 'Game #1: Gimbap Guardians on itch.io', 'A tower defense about saving your picnic kimbap from ants. Everything started with this one roll.', IT + 'gimbap-guardians'),
 ]
-TAGS = {'GAME': ('출시', 'RELEASE'), 'STORE': ('스토어', 'STORE'), 'CHARACTER': ('캐릭터', 'CHARACTER'), 'STUDIO': ('스튜디오', 'STUDIO')}
+TAGS = {'GAME': ('출시', 'RELEASE'), 'STORE': ('스토어', 'STORE'), 'CHARACTER': ('캐릭터', 'CHARACTER'), 'STUDIO': ('스튜디오', 'STUDIO'), 'UPDATE': ('업데이트', 'UPDATE')}
 FOUNDER = {
  'ko': dict(kicker='FROM THE FOUNDER', title='추억 한 판.',
    body=['블랑체의 게임은 모두 추억에서 시작했습니다.',
