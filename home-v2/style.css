@@ -188,3 +188,16 @@ footer{background:var(--k);color:var(--p);padding:40px var(--pad) 28px;overflow:
 .card.next:hover{box-shadow:10px 10px 0 var(--y)}
 @media (max-width:1000px){.card.next{display:none}}
 .mascot.hop img{animation:hop .4s cubic-bezier(.3,1.6,.5,1)}@keyframes hop{40%{transform:translateY(-22px) rotate(-6deg) scale(1.04)}}
+
+/* hero v3: studio-wide */
+.mascot{filter:drop-shadow(10px 12px 0 rgba(11,11,12,.85))}
+.ctas .nw{background:var(--r);color:var(--p);font-size:12px;padding:3px 7px;border-radius:99px;letter-spacing:.04em}
+.strip{padding:44px var(--pad) 8px;display:grid;gap:14px}
+.srow{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.sg{position:relative;display:grid;gap:8px;text-decoration:none;color:inherit;font-weight:700;font-size:15px}
+.sg img{width:100%;height:auto;aspect-ratio:420/310;object-fit:cover;border:3px solid var(--k);border-radius:14px;transition:transform .15s}
+.sg:hover img{transform:translateY(-3px) rotate(-1deg)}
+.sg .snew{position:absolute;left:8px;top:8px;background:var(--r);color:var(--p);font-size:11px;font-weight:800;padding:3px 7px;border-radius:99px}
+.sabout{justify-self:start;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:700px){.srow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);gap:10px;scrollbar-width:none}.sg{flex:0 0 38%;scroll-snap-align:start;font-size:14px}.strip{padding-top:34px}.hart{width:80%}.srow{scroll-padding-inline:var(--pad)}}
+.hero .badge{display:none}.hero .star{left:auto;right:4%;bottom:4%}
