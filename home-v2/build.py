@@ -1,6 +1,6 @@
 # home-v2 생성기: python3 build.py  →  index.html, en/index.html
 import json, html, pathlib
-from content import HISTORY, TAGS, FOUNDER, COSTUMES, COSTUME_GAME, FACES as FACE_LABELS, SEC
+from content import CONTACT_LABEL, HISTORY, TAGS, FOUNDER, COSTUMES, COSTUME_GAME, FACES as FACE_LABELS, SEC
 ROOT = pathlib.Path(__file__).parent
 G = json.load(open(ROOT.parent / 'home-preview' / 'games.json'))
 BASE = '/blanche-games/home-v2/'  # 자산 위치
@@ -81,6 +81,7 @@ def page(L):
     ids = ['games', 'babi', 'studio', 'story']
     nav = ''.join(f'<a href="#{i}">{e(x)}</a>' for i, x in zip(ids, t['nav']))
     canon = 'https://qorrmdgjs-bot.github.io' + (SITE if L == 'ko' else SITE + 'en/')
+    contact = f'<a href="mailto:qorrmdgjs@gmail.com">{CONTACT_LABEL[L]}: qorrmdgjs@gmail.com</a>'
     return f'''<!doctype html><html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(t['title'])}</title><meta name="description" content="{e(t['desc'])}"><meta name="theme-color" content="#0b0b0c">
 <link rel="canonical" href="{canon}"><link rel="alternate" hreflang="ko" href="https://qorrmdgjs-bot.github.io{SITE}"><link rel="alternate" hreflang="en" href="https://qorrmdgjs-bot.github.io{SITE}en/">
@@ -109,10 +110,10 @@ def page(L):
 <div class="ward"><header><p class="kick">{s2['ward_kick']}</p><h3>{e(s2['ward'])}</h3><p>{e(s2['ward_sub'])}</p></header><div class="fits">{ward}</div></div>
 <div class="facewrap"><p class="kick">{e(s2['faces'])} — 10 MOODS</p><div class="faces">{faces}</div></div><div class="bigname" aria-hidden="true">KIM BABI ✳ 김바비 ✳ BABI ✳ 바비 ✳ KIM BABI ✳ 김바비 ✳</div></section>
 <section id="studio" class="studio"><p class="kick">{t['st_kicker']}</p><h2>{e(t['st_title'])}</h2><p class="sb">{e(t['st_body'])}</p><ul class="stats">{stats}</ul>
-<figure class="founder"><div class="fq"><p class="kick">{fd['kicker']}</p><h3>{e(fd['title'])}</h3></div><blockquote>{founder}<p class="fsign">— {e(fd["sign"])}</p></blockquote></figure></section>
+<figure class="founder"><div class="fq"><p class="kick">{fd['kicker']}</p><h3>{e(fd['title'])}</h3></div><blockquote>{founder}<p class="fsign">— {e(fd["sign"])}</p></blockquote></figure><p>{contact}</p></section>
 <section id="story" class="story"><header class="sh"><p class="kick">{s2['story_kick']}</p><h2>{e(s2['story'])}</h2><p>{e(s2['story_sub'])}</p></header><ol class="tl">{story}</ol></section>
 </main>
-<footer><div class="fword" aria-hidden="true">BLANCHE</div><div class="fl"><span>© 2026 Blanche Studio</span><a href="/blanche-games/home-preview/{'en/' if L=='en' else ''}press/">{t['press']}</a><a href="/blanche-games/privacy/">{t['privacy']}</a><a href="https://k-gamer.itch.io/">itch.io ↗</a></div></footer>
+<footer><div class="fword" aria-hidden="true">BLANCHE</div><div class="fl"><span>© 2026 Blanche Studio</span>{contact}<a href="/blanche-games/home-preview/{'en/' if L=='en' else ''}press/">{t['press']}</a><a href="/blanche-games/privacy/">{t['privacy']}</a><a href="https://k-gamer.itch.io/">itch.io ↗</a></div></footer>
 <dialog class="egg"><img src="{ART}{t['postcard']}" width="1200" height="800" alt="" loading="lazy"><p class="et">{e(t['egg'])}</p><p>{e(t['egg_sub'])}</p><form method="dialog"><button class="btn k">{t['close']}</button></form></dialog>
 <script src="{BASE}site.js" defer></script></body></html>'''
 

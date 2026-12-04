@@ -50,3 +50,5 @@ SEC = {'ko': dict(story_kick='OUR STORY — SINCE 2026.10', story='걸어온 길
        'en': dict(story_kick='OUR STORY — SINCE 2026.10', story='Our Story', story_sub='From one roll of kimbap to our seventh shop. Every step so far.',
                   ward_kick='THE WARDROBE', ward='Seven Shops, Seven Fits', ward_sub='Babi changes outfits for every game. Tap one to visit that shop.',
                   faces='Faces', story_go='See')}
+
+CONTACT_LABEL = {"ko": "문의", "en": "Contact"}
