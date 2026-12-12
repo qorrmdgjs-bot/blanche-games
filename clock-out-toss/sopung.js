@@ -1,5 +1,5 @@
 (() => {
-const greeting=document.getElementById("sopung-greeting").href, relief="./sopung-cameo.png";
+const greeting=document.getElementById("sopung-greeting").href, relief="./sopung-cameo.png?v=pc5";
 const picture = new Image();
 picture.src = greeting;
 const memory = new Set();

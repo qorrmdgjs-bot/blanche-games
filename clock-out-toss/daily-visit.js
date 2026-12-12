@@ -12,7 +12,7 @@
   };
   const [ko, en, duration, tilt] = visits[game];
   const face = new Image();
-  face.src = new URL("daily-face.png", script.src);
+  face.src = new URL("daily-face.png?v=pc5", script.src);
   const key = "sopung-visit-" + game;
   let lastDay;
   window.dailyVisit = (anchor, korean, point) => {
