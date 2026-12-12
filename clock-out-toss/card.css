@@ -48,3 +48,25 @@
   transform: translateX(-50%);
 }
 #sopung-slot > .compact { height: 34px; clip-path: none; }
+
+@media not all and (pointer: coarse) {
+  #haptics { display: none; }
+}
+@media (max-height: 800px) {
+  main { padding: 6px 10px; gap: 4px; }
+  #overlay { justify-content: safe center; padding: 8px; }
+  #overlay h2 { font-size: 23px; margin: 4px 0; }
+  #overlay #explain { font-size: 12px; line-height: 1.35; margin: 3px 0; }
+  #overlay #locationLabel, #overlay #stats { margin: 3px 0; }
+  #overlay #stats:empty { display: none; }
+  #overlay .locationCards button { min-height: 44px; }
+  #overlay :is(#primary,#dailyStart) { margin: 3px 0 0; padding: 6px 18px; min-height: 44px; }
+  dialog { padding: 12px; max-height: 96dvh; }
+  dialog h2, dialog p, dialog .calendar { margin: 6px 0; }
+  dialog .day { min-height: 30px; }
+}
+@media (max-width: 699px) and (max-height: 740px) {
+  main:not([data-phase="playing"]) footer :is(.charge, #boost) { display: none; }
+  main:not([data-phase="playing"]) footer #haptics { grid-column: 1 / -1; }
+  main:is([data-phase="won"], [data-phase="lost"]) #overlay #stats { line-height: 1.25; }
+}
