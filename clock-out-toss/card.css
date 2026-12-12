@@ -70,3 +70,7 @@
   main:not([data-phase="playing"]) footer #haptics { grid-column: 1 / -1; }
   main:is([data-phase="won"], [data-phase="lost"]) #overlay #stats { line-height: 1.25; }
 }
+@media (max-width: 699px) {
+  main[data-phase="lost"] #overlay #heading { margin: 5px 0; }
+  main[data-phase="lost"] #overlay #primary { margin-top: 4px; }
+}

@@ -1,7 +1,7 @@
 // Offline cache for 칼퇴 슛. Pages: network first, files: cache first.
-const CACHE='clock-out-toss-ms-21230798-pc3';
+const CACHE='clock-out-toss-ms-21230798-pc4';
 const PRECACHE=["./", "./card.css", "./daily-face.png", "./daily-visit.js", "./icons/apple-touch-icon.png", "./icons/icon-144.png", "./icons/icon-192.png", "./icons/icon-384.png", "./icons/icon-48.png", "./icons/icon-512.png", "./icons/icon-96.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png", "./index.html", "./manifest.webmanifest", "./sopung-cameo.png", "./sopung.css", "./sopung.js", "./throw-haptics.mjs"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRECACHE)).then(()=>self.skipWaiting()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRECACHE.map(path => new Request(path, { cache: 'reload' })))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("clock-out-toss-ms-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const req=e.request;
