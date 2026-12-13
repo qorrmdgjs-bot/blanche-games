@@ -1,6 +1,6 @@
 // Offline cache for 칼퇴 슛. Pages: network first, files: cache first.
-const CACHE='clock-out-toss-ms-21345567-nextgoal';
-const PRECACHE=["./", "./card.css?v=pc5", "./daily-face.png?v=pc5", "./daily-visit.js?v=pc5", "./icons/apple-touch-icon.png", "./icons/icon-144.png", "./icons/icon-192.png", "./icons/icon-384.png", "./icons/icon-48.png", "./icons/icon-512.png", "./icons/icon-96.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png", "./index.html", "./manifest.webmanifest", "./sopung-cameo.png?v=pc5", "./sopung.css?v=pc5", "./sopung.js?v=pc5", "./throw-haptics.mjs?v=pc5"];
+const CACHE='clock-out-toss-ms-pc6';
+const PRECACHE=["./", "./card.css?v=pc6", "./daily-face.png?v=pc6", "./daily-visit.js?v=pc6", "./icons/apple-touch-icon.png", "./icons/icon-144.png", "./icons/icon-192.png", "./icons/icon-384.png", "./icons/icon-48.png", "./icons/icon-512.png", "./icons/icon-96.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png", "./index.html", "./manifest.webmanifest", "./sopung-cameo.png?v=pc6", "./sopung.css?v=pc6", "./sopung.js?v=pc6", "./throw-haptics.mjs?v=pc6"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRECACHE.map(path => new Request(path, { cache: 'reload' })))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("clock-out-toss-ms-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
