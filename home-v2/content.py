@@ -5,6 +5,7 @@ HISTORY = [  # (날짜, 분류, ko 제목, ko 본문, en 제목, en 본문, 링�
     ('2026.12.13', 'UPDATE', '「분식집」 오늘의 단골 주문', '하루 동안 누구에게나 똑같은 단골 주문이 나와요. 기억해서 맞히면 ‘오늘 내준 한 상’에 도장이 찍히고, 한 상 카드로 저장할 수 있어요.', 'Snack Bar: Today’s Regular Order', 'Everyone gets the same regular’s order for the whole day. Remember it, get it right, and today’s serving shelf gets a stamp you can save as a card.', IT + 'bunsikjip'),
     ('2026.12.13', 'UPDATE', '「격파왕」 연속 격파', '공을 놓치기 전까지 연달아 깬 판자를 세어 줘요. 끝나면 “다음엔 N장!” 목표와 함께, 처음보다 몇 장 더 깼는지도 보여 줘요.', 'Board Breaker: break streaks', 'Counts the boards you break in a row before you drop the ball. At the end you get a “next time” target and see how many more you broke than your first run.', IT + 'gyeokpawang'),
     ('2026.12.13', 'STORE', '「칼퇴 슛」 마이크로소프트 스토어 출시', '이제 윈도우 PC의 마이크로소프트 스토어에서도 무료로 받아 퇴근 직전의 한 판을 즐길 수 있어요.', 'Clock-Out Toss on Microsoft Store', 'Now on the Microsoft Store too. Grab it free on your Windows PC for one last toss before clocking out.', 'https://apps.microsoft.com/detail/9N890H2FL1TX'),
+    ('2026.12.12', 'GAME', '여덟 번째 게임 「제기차기 챔피언」', '설날 놀이 제기차기를 작은 게임으로 만들었어요. 옛날 아이들은 엽전을 한지로 감싼 제기를 겨울, 특히 설에 많이 찼대요. 발끝에서 제기가 한 번 더 뜨면 어느새 다음 숫자를 세고 있어요.', 'Game #8: Jegi Kick Champion', 'A little game about jegichagi, a traditional Seollal (Korean Lunar New Year) pastime. Kids once made the jegi by wrapping a coin in hanji paper. The jegi pops off your foot, and you’re already counting the next kick.', IT + 'jegi-champion-prototype'),
     ('2026.12.07', 'UPDATE', '「호떡 굽기」 연말 엽서', '한 판 끝나면 오늘 구운 기록이 겨울 엽서가 돼요. ‘연말 엽서 공유’로 친구에게 보내고, 출출하면 ‘떡볶이도 곁들이기’로 분식집에 들러 보세요.', 'Hotteok Flip: winter postcards', 'Finish a day and your score turns into a winter postcard. Tap “Share winter postcard” to send it, or “Add some tteokbokki” to drop by the snack bar.', IT + 'hotteok-flip'),
     ('2026.12.06', 'UPDATE', '「칼퇴 슛」 연습 한 번', '움직이는 휴지통 앞에서 졌다고 처음부터 다시 할 필요 없어요. 그 통에 연습 슛을 한 번 던져 보고 다시 도전하세요. 점수엔 안 들어가요.', 'Clock-Out Toss: one practice throw', 'Missed the moving bin? Take one practice shot at the same bin before you try again. It doesn’t count toward your score.', IT + 'office-paper-toss'),
     ('2026.12.05', 'UPDATE', '「격파왕」 한 장 더 · 「분식집」 새 주문', '격파왕은 띠마다 지난번 기록을 기억하고 “지난번보다 한 장 더!”를 목표로 보여 줘요. 분식집엔 “튀김, 국물에 찍어 주세요” 손님이 왔어요.', 'Board Breaker: one more board · Snack Bar: a new order', 'Board Breaker now remembers your best for each belt and asks for “one more board than last time.” And a new regular at the snack bar wants their fried snacks dipped in sauce.', IT + 'gyeokpawang'),
@@ -53,10 +54,10 @@ FACES = [('welcome', '반가워', 'Hi!'), ('joy', '신나', 'Yay'), ('proud', '�
          ('sleepy', '졸려', 'Sleepy'), ('tears', '울컥', 'Teary'), ('anger', '부글', 'Grr'), ('fluster', '당황', 'Uh-oh'), ('rest', '쉬는 중', 'Resting')]
 COSTUME_GAME = {'sopung-hotteok-640.webp': 'hotteok-flip', 'sp-bath.svg': 'sonmat-scrub-house', 'sp-picnic.svg': 'gimbap-guardians', 'sp-break.svg': 'gyeokpawang',
                 'sp-kimchi.svg': 'kimchi-making', 'sp-office.svg': 'office-paper-toss', 'sp-snack.svg': 'bunsikjip'}
-SEC = {'ko': dict(story_kick='OUR STORY — SINCE 2026.10', story='걸어온 길', story_sub='김밥 한 줄에서 시작해 일곱 번째 가게까지. 블랑체가 지나온 날들이에요.',
+SEC = {'ko': dict(story_kick='OUR STORY — SINCE 2026.10', story='걸어온 길', story_sub='김밥 한 줄에서 시작해 여덟 번째 가게까지. 블랑체가 지나온 날들이에요.',
                   ward_kick='THE WARDROBE', ward='일곱 가게의 바비', ward_sub='게임마다 옷을 갈아입고 출근해요. 눌러서 그 가게로 가 보세요.',
                   faces='표정 모음', story_go='보기'),
-       'en': dict(story_kick='OUR STORY — SINCE 2026.10', story='Our Story', story_sub='From one roll of kimbap to our seventh shop. Every step so far.',
+       'en': dict(story_kick='OUR STORY — SINCE 2026.10', story='Our Story', story_sub='From one roll of kimbap to our eighth shop. Every step so far.',
                   ward_kick='THE WARDROBE', ward='Seven Shops, Seven Fits', ward_sub='Babi changes outfits for every game. Tap one to visit that shop.',
                   faces='Faces', story_go='See')}
 
