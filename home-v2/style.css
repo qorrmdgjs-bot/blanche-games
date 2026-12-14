@@ -201,3 +201,10 @@ footer{background:var(--k);color:var(--p);padding:40px var(--pad) 28px;overflow:
 .sabout{justify-self:start;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:700px){.srow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);gap:10px;scrollbar-width:none}.sg{flex:0 0 38%;scroll-snap-align:start;font-size:14px}.strip{padding-top:34px}.hart{width:80%}.srow{scroll-padding-inline:var(--pad)}}
 .hero .badge{display:none}.hero .star{left:auto;right:4%;bottom:4%}
+
+/* share + socials (2026-12-14) */
+.btn.share{min-height:44px;font-size:13px;padding:0 14px;border:2px solid var(--k)}
+.slinks{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0}
+.fl.fs{margin-top:14px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:var(--k);color:var(--y);padding:12px 18px;border-radius:99px;font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);margin:0}
+.toast[hidden]{display:none}

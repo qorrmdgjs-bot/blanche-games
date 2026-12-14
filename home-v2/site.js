@@ -13,3 +13,8 @@ else{const vo=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?start(
 b.addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,2500);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');
 if(n>=5){n=0;d.showModal?d.showModal():d.setAttribute('open','')}});
 d.addEventListener('click',e=>{if(e.target===d)d.close()})})();
+(()=>{const t=document.querySelector('.toast');if(!t)return;const url=t.dataset.url;let h;
+const show=m=>{t.textContent=m;t.hidden=false;clearTimeout(h);h=setTimeout(()=>t.hidden=true,2000)};
+const copy=async()=>{try{await navigator.clipboard.writeText(url);show(t.dataset.copied)}catch{const a=document.createElement('textarea');a.value=url;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{document.execCommand('copy');show(t.dataset.copied)}catch{show(url)}a.remove()}};
+document.querySelectorAll('.share').forEach(b=>b.addEventListener('click',async()=>{const title=document.title,text=b.dataset.title+' · '+title;
+if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e&&e.name==='AbortError')return}}copy()}))})();

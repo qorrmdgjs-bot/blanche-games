@@ -26,7 +26,7 @@ T = {
    st_body='블랑체는 한 사람이 운영하는 게임 스튜디오예요. 퇴근길 지하철, 점심 먹고 남은 10분처럼 짧은 틈에 꺼내 먹는 게임을 만듭니다. 소재는 늘 우리 동네 — 분식집, 목욕탕, 김장하는 날.',
    stats=[('07', '출시한 게임'), ('0원', '플레이 가격'), ('1탭', '시작까지'), ('2', '지원 언어')],
    news='소식', news_items=[('2026.12.02', '호떡 굽기 출시', 'https://k-gamer.itch.io/hotteok-flip'), ('2026.12.02', '홈페이지 새 단장 미리보기', BASE)],
-   press='프레스킷', privacy='개인정보처리방침', card_alt='게임 장면',
+   press='프레스킷', privacy='개인정보처리방침', share='친구에게 보내기', copied='주소를 복사했어요', follow='블랑체 채널', card_alt='게임 장면',
    egg='네 몫이야.', egg_sub='도시락 끝자리, 남겨 둔 한 조각.', close='닫기', postcard='postcard-ko.png'),
  'en': dict(lang='en', other='KO', other_href=SITE, title='One Bite, One Round · Blanche Studio',
    desc='No install, free, quick rounds. Bite-sized games about everyday Korea — kimbap, hotteok, the neighborhood bathhouse.',
@@ -43,10 +43,11 @@ T = {
    st_body='Blanche is a one-person game studio. We make games for the short gaps — the subway ride home, the ten minutes after lunch. The ingredients are always local: snack bars, bathhouses, kimchi-making day.',
    stats=[('07', 'games out'), ('$0', 'to play'), ('1 tap', 'to start'), ('2', 'languages')],
    news='News', news_items=[('2026.12.02', 'Hotteok Flip is out', 'https://k-gamer.itch.io/hotteok-flip'), ('2026.12.02', 'New homepage preview', BASE + 'en/')],
-   press='Press kit', privacy='Privacy', card_alt='game scene',
+   press='Press kit', privacy='Privacy', share='Share', copied='Link copied', follow='Follow Blanche', card_alt='game scene',
    egg='Saved you some.', egg_sub='The lunchbox corner, kept just for you.', close='Close', postcard='postcard-en.png'),
 }
 e = html.escape
+SOCIAL = [('Threads', 'https://www.threads.net/@blanchestudio0'), ('TikTok', 'https://www.tiktok.com/@blanchestudio0'), ('Instagram', 'https://www.instagram.com/blanche_k_gamer/')]
 
 def card(g, n, t, L):
     s = g['slug']; name, line = g[L]; kn = g['ko'][0]; en = g['en'][0]
@@ -56,7 +57,7 @@ def card(g, n, t, L):
     return f'''<article class="card{' feat' if n == 7 else ''}" style="--d:{(7-n)*60}ms">
 <a class="media" href="{g['url']}" aria-label="{e(name)} · {t['go']}"><img loading="lazy" decoding="async" width="420" height="310" src="{ART}{s}-scene.webp" alt="{e(name)} {t['card_alt']}"><video muted playsinline loop preload="none" data-src="{ART}{s}-loop.mp4" aria-hidden="true"></video><span class="num">{n:02d}</span>{new}<span class="hov">▶ {t['go']}</span></a>
 <div class="info"><div class="meta"><span>DROP {n:02d}</span><span class="tag">{e(tag)}</span></div>{title}<p class="line">{e(line)}</p>
-<div class="acts"><a class="btn y" href="{g['url']}">▶ {t['go']}</a></div></div></article>'''
+<div class="acts"><a class="btn y" href="{g['url']}">▶ {t['go']}</a><button class="btn o share" type="button" data-title="{e(name)}">↗ {e(t['share'])}</button></div></div></article>'''
 
 FACES = ['welcome', 'joy', 'proud', 'surprise', 'relief', 'sleepy']
 
@@ -102,7 +103,7 @@ def page(L):
 <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#c">{e(t['badge']*2)}</textPath></text></svg>
 <span class="star" aria-hidden="true">✳</span></div></section>
 <div class="tick" aria-hidden="true"><div>{tick}{tick}</div></div>
-<nav class="strip" aria-label="{e(t['strip_kick'])}"><p class="kick">{e(t['strip_kick'])}</p><div class="srow">{strip}</div><a class="sabout" href="#studio">{e(t['strip_about'])} →</a></nav>
+<nav class="strip" aria-label="{e(t['strip_kick'])}"><p class="kick">{e(t['strip_kick'])}</p><div class="srow">{strip}</div><p class="slinks"><a class="sabout" href="#studio">{e(t['strip_about'])} →</a><a class="sabout" href="/blanche-games/home-preview/{'en/' if L=='en' else ''}press/">{e(t['press'])} →</a></p></nav>
 <section id="games" class="lineup"><header class="sh"><p class="kick">THE LINEUP — 07 DROPS</p><h2>{e(t['lineup'])}</h2><p>{e(t['lineup_sub'])}</p></header>
 <div class="grid">{cards}</div></section>
 <section id="babi" class="char"><div class="cw"><div><p class="kick">{t['ch_kicker']}</p><h2>{e(t['ch_title'])}</h2><p class="cb">{e(t['ch_body'])}</p><p class="q">{e(t['ch_quote'])}</p><p class="hint">{e(t['ch_hint'])} ✳</p></div>
@@ -113,9 +114,11 @@ def page(L):
 <figure class="founder"><div class="fq"><p class="kick">{fd['kicker']}</p><h3>{e(fd['title'])}</h3></div><blockquote>{founder}<p class="fsign">— {e(fd["sign"])}</p></blockquote></figure><p>{contact}</p></section>
 <section id="story" class="story"><header class="sh"><p class="kick">{s2['story_kick']}</p><h2>{e(s2['story'])}</h2><p>{e(s2['story_sub'])}</p></header><ol class="tl">{story}</ol></section>
 </main>
-<footer><div class="fword" aria-hidden="true">BLANCHE</div><div class="fl"><span>© 2026 Blanche Studio</span>{contact}<a href="/blanche-games/home-preview/{'en/' if L=='en' else ''}press/">{t['press']}</a><a href="/blanche-games/privacy/">{t['privacy']}</a><a href="https://k-gamer.itch.io/">itch.io ↗</a></div></footer>
+<footer><div class="fword" aria-hidden="true">BLANCHE</div><div class="fl"><span>© 2026 Blanche Studio</span>{contact}<a href="/blanche-games/home-preview/{'en/' if L=='en' else ''}press/">{t['press']}</a><a href="/blanche-games/privacy/">{t['privacy']}</a><a href="https://k-gamer.itch.io/">itch.io ↗</a></div><div class="fl fs" aria-label="{e(t['follow'])}">{''.join(f'<a href="{u}" rel="me noopener" target="_blank">{n} ↗</a>' for n, u in SOCIAL)}</div></footer>
 <dialog class="egg"><img src="{ART}{t['postcard']}" width="1200" height="800" alt="" loading="lazy"><p class="et">{e(t['egg'])}</p><p>{e(t['egg_sub'])}</p><form method="dialog"><button class="btn k">{t['close']}</button></form></dialog>
-<script src="{BASE}site.js" defer></script></body></html>'''
+<p class="toast" role="status" aria-live="polite" hidden data-copied="{e(t['copied'])}" data-url="{canon}?utm_source=homepage&amp;utm_medium=share"></p>
+<script src="{BASE}site.js" defer></script>
+<script data-goatcounter="https://blanche.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>'''
 
 PUB = ROOT.parent  # 대표 승인(2026-12-02 22:24 "올려줘")으로 루트에 게시
 (PUB / 'index.html').write_text(page('ko'))
