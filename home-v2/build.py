@@ -51,13 +51,37 @@ SOCIAL = [('YouTube', 'https://www.youtube.com/@%EB%B0%B1%EC%8A%B9%ED%97%8C-y8d'
 
 def card(g, n, t, L):
     s = g['slug']; name, line = g[L]; kn = g['ko'][0]; en = g['en'][0]
+    play = t['go']
+    if s == 'jegi-champion':
+        line, play = {
+            'ko': ('제기가 발끝에 오면 톡! 땅에 떨어뜨리지 않고 몇 번 연속 찰 수 있을까요?', '제기차기 하러 가기'),
+            'en': ('Tap when the jegi reaches your foot. How many kicks can you land before it drops?', 'Play Jegi Kick Champion'),
+        }[L]
     tag = TAG[s][0 if L == 'ko' else 1]
     title = f'<h3 class="kt">{e(kn)}</h3><p class="et">{e(en.upper())}</p>' if L == 'ko' else f'<h3 class="et big">{e(en.upper())}</h3><p class="kt sm" lang="ko">{e(kn)}</p>'
     new = f'<span class="new">{t["newest"]}</span>' if n == len(G) else ''
     return f'''<article class="card{' feat' if n == len(G) else ''}" style="--d:{(len(G)-n)*60}ms">
 <a class="media" href="{g['url']}" aria-label="{e(name)} · {t['go']}"><img loading="lazy" decoding="async" width="420" height="310" src="{ART}{s}-scene.webp" alt="{e(name)} {t['card_alt']}"><video muted playsinline loop preload="none" data-src="{ART}{s}-loop.mp4" aria-hidden="true"></video><span class="num">{n:02d}</span>{new}<span class="hov">▶ {t['go']}</span></a>
 <div class="info"><div class="meta"><span>DROP {n:02d}</span><span class="tag">{e(tag)}</span></div>{title}<p class="line">{e(line)}</p>
-<div class="acts"><a class="btn y" href="{g['url']}">▶ {t['go']}</a><button class="btn o share" type="button" data-title="{e(name)}">↗ {e(t['share'])}</button></div></div></article>'''
+<div class="acts"><a class="btn y" href="{g['url']}">▶ {e(play)}</a><button class="btn o share" type="button" data-title="{e(name)}">↗ {e(t['share'])}</button></div></div></article>'''
+
+TRY = {
+ 'ko': dict(kick='TRY IT HERE', title='첫 손님 받아 볼래요?', shop='분식집', guest='여행객 루', ask='매운 참치 김쌈 하나요!', order='주문표 · 매운 참치 김쌈',
+            pick='재료를 골라 주세요', fish='어묵', tuna='매운 참치', retry='루는 매운 참치를 주문했어요', yum='맛있겠다.', dish='매운 참치 김쌈', done='한 접시 완성!', play='이어서 장사하기', direct='바로 장사하기'),
+ 'en': dict(kick='TRY IT HERE', title='Serve your first customer', shop='Korean Snack Bar', guest='Traveler Lou', ask='One spicy tuna wrap, please!', order='Order · Spicy Tuna Wrap',
+            pick='Pick an ingredient', fish='Fish cake', tuna='Spicy tuna', retry='Lou ordered spicy tuna', yum='That looks good.', dish='Spicy Tuna Wrap', done='Ready to serve!', play='Keep serving', direct='Go straight to the game'),
+}
+
+def try_order(L):
+    w = {k: e(v) for k, v in TRY[L].items()}; url = 'https://k-gamer.itch.io/bunsikjip'; art = BASE + 'art/try-'
+    return f'''<section class="try" aria-labelledby="try-h"><div class="tryh"><p class="kick">{w['kick']}</p><h2 id="try-h">{w['title']}</h2></div>
+<div class="trybox" data-retry="{w['retry']}" data-yum="{w['yum']}" data-dish="{w['dish']}" data-done="{w['done']}" data-wrap="{art}wrap.svg"><p class="tshop">{w['shop']}</p>
+<div class="tguest"><img src="{art}lou.svg" width="64" height="64" alt=""><p><small>{w['guest']}</small><b class="task">{w['ask']}</b></p></div>
+<figure><img class="tdish" src="{art}ticket.svg" width="110" height="88" alt=""><figcaption>{w['order']}</figcaption></figure>
+<p class="tmsg" role="status">{w['pick']}</p>
+<div class="tpick"><button class="btn o" type="button" data-pick="fish">{w['fish']}</button><button class="btn o" type="button" data-pick="tuna">{w['tuna']}</button></div>
+<a class="tdirect" href="{url}" data-goatcounter-click="try-bunsik-direct-{L}">{w['direct']}</a>
+<a class="btn y tplay" href="{url}" data-goatcounter-click="try-bunsik-play-{L}" hidden>▶ {w['play']}</a></div></section>'''
 
 FACES = ['welcome', 'joy', 'proud', 'surprise', 'relief', 'sleepy']
 
@@ -91,7 +115,7 @@ def page(L):
 <link rel="preload" as="image" href="{BASE}art/babi-lunchbox-640.webp?v=8" imagesrcset="{BASE}art/babi-lunchbox-640.webp?v=8 640w, {BASE}art/babi-lunchbox-1120.webp?v=8 1120w" imagesizes="(max-width:700px) 72vw, 40vw">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="{BASE}style.css"></head><body>
+<link rel="stylesheet" href="{BASE}style.css?v=1217"></head><body>
 <a class="skip" href="#games">{t['nav'][0]}</a>
 <header class="nav"><a class="logo" href="{SITE if L=='ko' else SITE+'en/'}" aria-label="Blanche Studio">BLANCHE<i>/</i><small>STUDIO</small></a>
 <nav>{nav}</nav><div class="r"><a class="lang" href="{t['other_href']}" hreflang="{'en' if L=='ko' else 'ko'}">{t['other']}</a><a class="pill" href="#games">▶ {t['play']}</a></div></header>
@@ -104,6 +128,7 @@ def page(L):
 <span class="star" aria-hidden="true">✳</span></div></section>
 <div class="tick" aria-hidden="true"><div>{tick}{tick}</div></div>
 <nav class="strip" aria-label="{e(t['strip_kick'])}"><p class="kick">{e(t['strip_kick'])}</p><div class="srow">{strip}</div><p class="slinks"><a class="sabout" href="#studio">{e(t['strip_about'])} →</a><a class="sabout" href="/blanche-games/home-preview/{'en/' if L=='en' else ''}press/">{e(t['press'])} →</a></p></nav>
+{try_order(L)}
 <section id="games" class="lineup"><header class="sh"><p class="kick">THE LINEUP — 08 DROPS</p><h2>{e(t['lineup'])}</h2><p>{e(t['lineup_sub'])}</p></header>
 <div class="grid">{cards}</div></section>
 <section id="babi" class="char"><div class="cw"><div><p class="kick">{t['ch_kicker']}</p><h2>{e(t['ch_title'])}</h2><p class="cb">{e(t['ch_body'])}</p><p class="q">{e(t['ch_quote'])}</p><p class="hint">{e(t['ch_hint'])} ✳</p></div>
@@ -117,7 +142,7 @@ def page(L):
 <footer><div class="fword" aria-hidden="true">BLANCHE</div><div class="fl"><span>© 2026 Blanche Studio</span>{contact}<a href="/blanche-games/home-preview/{'en/' if L=='en' else ''}press/">{t['press']}</a><a href="/blanche-games/privacy/">{t['privacy']}</a><a href="https://k-gamer.itch.io/">itch.io ↗</a></div><div class="fl fs" aria-label="{e(t['follow'])}">{''.join(f'<a href="{u}" rel="me noopener" target="_blank">{n} ↗</a>' for n, u in SOCIAL)}</div></footer>
 <dialog class="egg"><img src="{ART}{t['postcard']}" width="1200" height="800" alt="" loading="lazy"><p class="et">{e(t['egg'])}</p><p>{e(t['egg_sub'])}</p><form method="dialog"><button class="btn k">{t['close']}</button></form></dialog>
 <p class="toast" role="status" aria-live="polite" hidden data-copied="{e(t['copied'])}" data-url="{canon}?utm_source=homepage&amp;utm_medium=share"></p>
-<script src="{BASE}site.js" defer></script>
+<script src="{BASE}site.js?v=1217" defer></script>
 <script data-goatcounter="https://blanche.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>'''
 
 PUB = ROOT.parent  # 대표 승인(2026-12-02 22:24 "올려줘")으로 루트에 게시

@@ -18,3 +18,9 @@ const show=m=>{t.textContent=m;t.hidden=false;clearTimeout(h);h=setTimeout(()=>t
 const copy=async()=>{try{await navigator.clipboard.writeText(url);show(t.dataset.copied)}catch{const a=document.createElement('textarea');a.value=url;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{document.execCommand('copy');show(t.dataset.copied)}catch{show(url)}a.remove()}};
 document.querySelectorAll('.share').forEach(b=>b.addEventListener('click',async()=>{const title=document.title,text=b.dataset.title+' · '+title;
 if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e&&e.name==='AbortError')return}}copy()}))})();
+(()=>{const b=document.querySelector('.trybox');if(!b)return;const q=s=>b.querySelector(s),d=b.dataset,m=q('.tmsg');let first=true;
+const hit=n=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:n+'-'+document.documentElement.lang,title:n,event:true})}catch{}};
+b.querySelectorAll('[data-pick]').forEach(x=>x.addEventListener('click',()=>{if(first){first=false;hit('try-bunsik-start')}
+if(x.dataset.pick!=='tuna'){m.textContent=d.retry;m.classList.add('no');return}
+m.classList.remove('no');m.textContent=d.done;q('.task').textContent=d.yum;q('figcaption').textContent=d.dish;q('.tdish').src=d.wrap;
+q('.tpick').hidden=true;q('.tdirect').hidden=true;const p=q('.tplay');p.hidden=false;p.focus({preventScroll:true});b.classList.add('ok');hit('try-bunsik-done')}))})();
