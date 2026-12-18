@@ -226,3 +226,13 @@ footer{background:var(--k);color:var(--p);padding:40px var(--pad) 28px;overflow:
 .tpick[hidden],.tdirect[hidden],.tplay[hidden]{display:none}
 .trybox.ok figure{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 @media (max-width:700px){.try{grid-template-columns:1fr;padding-top:40px;gap:18px}}
+
+/* toss search card (2026-12-18) */
+.toss{padding:56px var(--pad) 0;display:grid;grid-template-columns:1fr minmax(0,420px);gap:24px 48px;align-items:center;max-width:1400px}
+.toss h2{font:400 clamp(30px,4.4vw,60px)/1.1 var(--kdisp);letter-spacing:-.03em;margin-top:14px;word-break:keep-all}
+.tossh>p:last-child{margin-top:14px;font-size:17px;line-height:1.6;max-width:34em;word-break:keep-all}
+.tossbox{background:#fff;border:2.5px solid var(--k);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--k)}
+.tossbox img{display:block;width:100%;height:auto}
+.tossbox figcaption{padding:16px 10px;text-align:center;font-size:clamp(15px,4.3vw,18px);line-height:1.6;word-break:keep-all}
+.tossbox strong{background:var(--y);padding:1px 6px;border-radius:6px;font-weight:800}
+@media (max-width:700px){.toss{grid-template-columns:1fr;padding-top:40px;gap:18px}}

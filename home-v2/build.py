@@ -83,6 +83,11 @@ def try_order(L):
 <a class="tdirect" href="{url}" data-goatcounter-click="try-bunsik-direct-{L}">{w['direct']}</a>
 <a class="btn y tplay" href="{url}" data-goatcounter-click="try-bunsik-play-{L}" hidden>▶ {w['play']}</a></div></section>'''
 
+def toss_card(L):
+    if L != 'ko': return ''  # 토스는 한국어 앱이라 한국어 페이지에만 (2026-12-18, 자연 유입 500명)
+    return f'''<section class="toss" aria-labelledby="toss-h"><div class="tossh"><p class="kick">ALSO ON TOSS</p><h2 id="toss-h">토스에서도 김밥을 지켜 주세요</h2><p>김밥 가디언즈를 토스 앱에서 「김밥 지켜」라는 이름으로 바로 할 수 있어요. 설치 없이 검색만 하면 돼요.</p></div>
+<figure class="tossbox"><img src="{BASE}art/toss-gimbap.jpg" width="720" height="509" loading="lazy" decoding="async" alt="양쪽에서 다가오는 개미와 돗자리 위 김밥 여덟 조각"><figcaption>토스 앱에서 <strong>김밥 지켜</strong>를 검색해 주세요</figcaption><!-- 공식 공유 링크를 받으면 여기에 추가 --></figure></section>'''
+
 FACES = ['welcome', 'joy', 'proud', 'surprise', 'relief', 'sleepy']
 
 def page(L):
@@ -115,7 +120,7 @@ def page(L):
 <link rel="preload" as="image" href="{BASE}art/babi-lunchbox-640.webp?v=8" imagesrcset="{BASE}art/babi-lunchbox-640.webp?v=8 640w, {BASE}art/babi-lunchbox-1120.webp?v=8 1120w" imagesizes="(max-width:700px) 72vw, 40vw">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="{BASE}style.css?v=1217"></head><body>
+<link rel="stylesheet" href="{BASE}style.css?v=1218"></head><body>
 <a class="skip" href="#games">{t['nav'][0]}</a>
 <header class="nav"><a class="logo" href="{SITE if L=='ko' else SITE+'en/'}" aria-label="Blanche Studio">BLANCHE<i>/</i><small>STUDIO</small></a>
 <nav>{nav}</nav><div class="r"><a class="lang" href="{t['other_href']}" hreflang="{'en' if L=='ko' else 'ko'}">{t['other']}</a><a class="pill" href="#games">▶ {t['play']}</a></div></header>
@@ -129,6 +134,7 @@ def page(L):
 <div class="tick" aria-hidden="true"><div>{tick}{tick}</div></div>
 <nav class="strip" aria-label="{e(t['strip_kick'])}"><p class="kick">{e(t['strip_kick'])}</p><div class="srow">{strip}</div><p class="slinks"><a class="sabout" href="#studio">{e(t['strip_about'])} →</a><a class="sabout" href="/blanche-games/home-preview/{'en/' if L=='en' else ''}press/">{e(t['press'])} →</a></p></nav>
 {try_order(L)}
+{toss_card(L)}
 <section id="games" class="lineup"><header class="sh"><p class="kick">THE LINEUP — 08 DROPS</p><h2>{e(t['lineup'])}</h2><p>{e(t['lineup_sub'])}</p></header>
 <div class="grid">{cards}</div></section>
 <section id="babi" class="char"><div class="cw"><div><p class="kick">{t['ch_kicker']}</p><h2>{e(t['ch_title'])}</h2><p class="cb">{e(t['ch_body'])}</p><p class="q">{e(t['ch_quote'])}</p><p class="hint">{e(t['ch_hint'])} ✳</p></div>
