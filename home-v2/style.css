@@ -233,6 +233,6 @@ footer{background:var(--k);color:var(--p);padding:40px var(--pad) 28px;overflow:
 .tossh>p:last-child{margin-top:14px;font-size:17px;line-height:1.6;max-width:34em;word-break:keep-all}
 .tossbox{background:#fff;border:2.5px solid var(--k);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--k)}
 .tossbox img{display:block;width:100%;height:auto}
-.tossbox figcaption{padding:16px 10px;text-align:center;font-size:clamp(15px,4.3vw,18px);line-height:1.6;word-break:keep-all}
-.tossbox strong{background:var(--y);padding:1px 6px;border-radius:6px;font-weight:800}
+.tosssearch{margin-top:12px;font-size:clamp(18px,5vw,22px);font-weight:700;line-height:1.5;word-break:keep-all}
+.tosssearch strong{background:var(--y);padding:1px 6px;border-radius:6px;font-weight:800}
 @media (max-width:700px){.toss{grid-template-columns:1fr;padding-top:40px;gap:18px}}
