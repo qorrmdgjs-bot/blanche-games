@@ -1,6 +1,11 @@
 # 연혁·대표 소개·캐릭터 문구 (KO/EN). 날짜는 한국 시간, itch 공개일은 itch 페이지 기준.
 IT = 'https://k-gamer.itch.io/'
 HISTORY = [  # (날짜, 분류, ko 제목, ko 본문, en 제목, en 본문, 링크)
+    ('2026.12.21', 'UPDATE', '「분식집」 첫날 찾아온 첫 단골', '첫 영업 날, 처음 온 동네 손님이 금방 다시 와서 “늘 먹던 걸로요.” 해요. 아까 그 손님이 좋아하던 음식을 기억해서 내주면 시간이 3초 늘어나요.', 'Snack Bar: your first regular, on day one', 'On your very first day, the first neighbor who stopped by comes back soon and asks for “the usual.” Remember what they liked and serve it to earn 3 extra seconds.', IT + 'bunsikjip'),
+    ('2026.12.20', 'UPDATE', '「야, 너 가렸어!」 한 컷만 다시 찍기', '완성한 사진띠에서 마음에 안 드는 컷 하나를 골라 그 컷만 다시 찍을 수 있어요. 처음부터 다시 찍지 않아도 돼요.', 'Hey, You Blocked Me!: retake one shot', 'Not happy with one frame? Pick it from your finished photo strip and retake just that shot, no need to start over.', IT + 'hey-you-blocked-me'),
+    ('2026.12.19', 'GAME', '아홉 번째 게임 「야, 너 가렸어!」', '네 컷 사진을 찍는데 꼭 누가 남의 얼굴을 가려요. 친구들을 옆으로 밀어 자리를 잡아 주고, 다 같이 잘 나온 순간에 셔터를 눌러 보세요.', 'Game #9: Hey, You Blocked Me!', 'Someone always ends up blocking a face in the four-cut photo booth. Slide your friends into place and hit the shutter when everyone is in the shot.', IT + 'hey-you-blocked-me'),
+    ('2026.12.18', 'UPDATE', '「호떡 굽기」 쭈욱 늘리기 · 「격파왕」 오늘의 수련', '호떡 굽기에 찹쌀떡을 길게 쭈욱 늘리는 보너스가 생겼어요. 격파왕은 날마다 ‘오늘의 수련’ 도장 칸이 열리고, 받아친 공으로 판자를 깨면 도장이 찍혀요.', 'Hotteok Flip: stretchy bonus · Board Breaker: daily training', 'Hotteok Flip has a new bonus where you stretch chewy rice cake as far as it goes. Board Breaker opens a fresh “Today’s Training” stamp each day: break a board with a returned ball to earn it.', IT + 'hotteok-flip'),
+    ('2026.12.17', 'STORE', '토스 앱에 「김밥 지켜」 출시', '김밥 가디언즈가 「김밥 지켜」라는 이름으로 토스 앱 안에 들어갔어요. 토스에서 따로 설치하지 않고 바로 할 수 있어요.', 'Gimbap Guardians in the Toss app', 'Gimbap Guardians now runs inside Toss, a popular Korean finance app. Play it right in the app, no install needed.', 'https://tossminiapp.com/s/LY6sCrh9'),
     ('2026.12.16', 'UPDATE', '「분식집」 여행객 루와 매운 참치 김쌈', '영업을 시작하면 여행객 루가 첫 손님으로 찾아와요. 루가 주문한 매운 참치 김쌈을 만들어 건네 보세요.', 'Korean Snack Bar: a spicy tuna wrap for Lou', 'Traveler Lou is your first customer when you open the shop. Make a spicy tuna wrap and serve it to Lou.', IT + 'bunsikjip'),
     ('2026.12.16', 'UPDATE', '「제기차기 챔피언」 내 최고 기록', '한 판을 마치고 다시 들어오면 시작 화면에서 내 최고 연속 기록을 볼 수 있어요. 이번엔 한 번 더 차 볼까요?', 'Jegi Kick Champion: beat your best', 'After you’ve played a round, your best streak appears on the start screen. Can you keep the jegi up for one more kick?', IT + 'jegi-champion-prototype'),
     ('2026.12.15', 'UPDATE', '「김밥 가디언즈」 첫 웨이브 기록', '빠른 시작에서 첫 웨이브가 끝나면 김밥을 몇 조각 지켰는지와 같은 난이도의 내 최고 기록을 함께 보여 줘요.', 'Gimbap Guardians: first-wave record', 'After the first wave in Quick Play, see how many kimbap pieces you saved and compare it with your best on that difficulty.', IT + 'gimbap-guardians'),
@@ -57,10 +62,10 @@ FACES = [('welcome', '반가워', 'Hi!'), ('joy', '신나', 'Yay'), ('proud', '�
          ('sleepy', '졸려', 'Sleepy'), ('tears', '울컥', 'Teary'), ('anger', '부글', 'Grr'), ('fluster', '당황', 'Uh-oh'), ('rest', '쉬는 중', 'Resting')]
 COSTUME_GAME = {'sopung-hotteok-640.webp': 'hotteok-flip', 'sp-bath.svg': 'sonmat-scrub-house', 'sp-picnic.svg': 'gimbap-guardians', 'sp-break.svg': 'gyeokpawang',
                 'sp-kimchi.svg': 'kimchi-making', 'sp-office.svg': 'office-paper-toss', 'sp-snack.svg': 'bunsikjip'}
-SEC = {'ko': dict(story_kick='OUR STORY — SINCE 2026.10', story='걸어온 길', story_sub='김밥 한 줄에서 시작해 여덟 번째 가게까지. 블랑체가 지나온 날들이에요.',
+SEC = {'ko': dict(story_kick='OUR STORY — SINCE 2026.10', story='걸어온 길', story_sub='김밥 한 줄에서 시작해 아홉 번째 가게까지. 블랑체가 지나온 날들이에요.',
                   ward_kick='THE WARDROBE', ward='일곱 가게의 바비', ward_sub='게임마다 옷을 갈아입고 출근해요. 눌러서 그 가게로 가 보세요.',
                   faces='표정 모음', story_go='보기'),
-       'en': dict(story_kick='OUR STORY — SINCE 2026.10', story='Our Story', story_sub='From one roll of kimbap to our eighth shop. Every step so far.',
+       'en': dict(story_kick='OUR STORY — SINCE 2026.10', story='Our Story', story_sub='From one roll of kimbap to our ninth shop. Every step so far.',
                   ward_kick='THE WARDROBE', ward='Seven Shops, Seven Fits', ward_sub='Babi changes outfits for every game. Tap one to visit that shop.',
                   faces='Faces', story_go='See')}
 
