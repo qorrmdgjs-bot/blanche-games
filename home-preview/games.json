@@ -102,5 +102,18 @@
    "Try jegichagi, a game Korean kids play at Seollal (Korean Lunar New Year). How many kicks can you keep going?"
   ],
   "launch": "https://k-gamer.itch.io/jegi-champion-prototype"
+ },
+ {
+  "slug": "hey-you-blocked-me",
+  "url": "https://k-gamer.itch.io/hey-you-blocked-me",
+  "ko": [
+   "야, 너 가렸어!",
+   "세 친구를 옆으로 살짝 밀어 카드 속 포즈를 맞춰 보세요. 셔터를 네 번 누르면 우리 셋의 네컷 사진이 완성돼요."
+  ],
+  "en": [
+   "Hey, You Blocked Me!",
+   "Slide three friends into place to match the pose on each card. Four clicks of the shutter and you’ve got your own photo strip!"
+  ],
+  "launch": "https://k-gamer.itch.io/hey-you-blocked-me"
  }
 ]

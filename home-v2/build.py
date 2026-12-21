@@ -9,14 +9,14 @@ ART = '/blanche-games/home-preview/art/'
 TAG = {'gimbap-guardians': ('디펜스', 'DEFENSE'), 'sonmat-scrub-house': ('힐링', 'CHILL'),
        'office-paper-toss': ('아케이드', 'ARCADE'), 'bunsikjip': ('순발력', 'REFLEX'),
        'gyeokpawang': ('벽돌깨기', 'BREAKOUT'), 'kimchi-making': ('요리', 'COOKING'),
-       'hotteok-flip': ('타이밍', 'TIMING'), 'jegi-champion': ('전통놀이', 'TRADITION')}
+       'hotteok-flip': ('타이밍', 'TIMING'), 'jegi-champion': ('전통놀이', 'TRADITION'), 'hey-you-blocked-me': ('퍼즐', 'PUZZLE')}
 T = {
  'ko': dict(lang='ko', other='EN', other_href=SITE + 'en/', title='한 입에 한 판 · Blanche Studio',
    desc='설치 없이, 무료로, 짧게 한 판. 김밥·호떡·목욕탕… 한국의 일상을 한 입 크기 게임으로 만드는 블랑체 스튜디오.',
    nav=['게임', '바비', '스튜디오', '걸어온 길'], play='게임',
    kicker='BLANCHE STUDIO — SEASON 01', h1a='한 입에', h1b='한 판.',
-   sub='한국 일상으로 만든 무료 미니게임 8개, 설치 없이 바로.',
-   cta='게임 8개 보기', cta2='제기차기 챔피언', badge='무료 · 설치 없이 · 게임 8개 · ', strip_kick='블랑체가 만든 게임', strip_about='스튜디오 소개 · 문의',
+   sub='한국 일상으로 만든 무료 미니게임 9개, 설치 없이 바로.',
+   cta='게임 9개 보기', cta2='야, 너 가렸어!', badge='무료 · 설치 없이 · 게임 9개 · ', strip_kick='블랑체가 만든 게임', strip_about='스튜디오 소개 · 문의',
    ticker=['무료', 'FREE TO PLAY', '설치 없이 바로', 'NO DOWNLOAD', '짧게 한 판', 'QUICK ROUNDS', '모바일 OK', 'TAP TO PLAY'],
    lineup='라인업', lineup_sub='손가락 하나면 충분해요. 마음에 드는 가게부터 들어가 보세요.',
    go='바로 플레이', next='다음 가게, 반죽 중', next_sub='바비가 자리 맡아 두는 중이에요.', page='itch 페이지', newest='최신',
@@ -32,8 +32,8 @@ T = {
    desc='No install, free, quick rounds. Bite-sized games about everyday Korea — kimbap, hotteok, the neighborhood bathhouse.',
    nav=['Games', 'Babi', 'Studio', 'Story'], play='Games',
    kicker='BLANCHE STUDIO — SEASON 01', h1a='ONE BITE.', h1b='ONE ROUND.',
-   sub='Eight free mini-games made from everyday Korea. No download, just play.',
-   cta='See all 8 games', cta2='Jegi Kick Champion', badge='FREE · NO DOWNLOAD · 8 GAMES · ', strip_kick='Games by Blanche', strip_about='About the studio · Contact',
+   sub='Nine free mini-games made from everyday Korea. No download, just play.',
+   cta='See all 9 games', cta2='Hey, You Blocked Me!', badge='FREE · NO DOWNLOAD · 9 GAMES · ', strip_kick='Games by Blanche', strip_about='About the studio · Contact',
    ticker=['FREE TO PLAY', 'NO DOWNLOAD', 'QUICK ROUNDS', 'TAP TO PLAY', 'KOREAN STREET FLAVOR', 'MOBILE READY'],
    lineup='The Lineup', lineup_sub='One finger is all it takes. Walk into whichever shop looks good.',
    go='Play now', next='NEXT SHOP IN THE OVEN', next_sub='Babi is saving the spot.', page='itch page', newest='NEW',
@@ -91,11 +91,11 @@ def toss_card(L):
 FACES = ['welcome', 'joy', 'proud', 'surprise', 'relief', 'sleepy']
 
 def page(L):
-    t = T[L]; hot = next(g for g in G if g['slug'] == 'jegi-champion')
-    cards = '\n'.join(card(g, i + 1, t, L) for i, g in reversed(list(enumerate(G)))) + f'<article class="card next" aria-label="DROP 09"><img src="{BASE}art/sleepy.svg" width="200" height="200" alt="" loading="lazy"><p class="kick">NEXT — DROP 09</p><p class="nt">{e(t["next"])}</p><p class="ns">{e(t["next_sub"])}</p></article>'
-    order = ['sonmat-scrub-house', 'hotteok-flip', 'gimbap-guardians', 'office-paper-toss', 'bunsikjip', 'gyeokpawang', 'kimchi-making', 'jegi-champion']
+    t = T[L]; hot = next(g for g in G if g['slug'] == 'hey-you-blocked-me')
+    cards = '\n'.join(card(g, i + 1, t, L) for i, g in reversed(list(enumerate(G)))) + f'<article class="card next" aria-label="DROP 10"><img src="{BASE}art/sleepy.svg" width="200" height="200" alt="" loading="lazy"><p class="kick">NEXT — DROP 10</p><p class="nt">{e(t["next"])}</p><p class="ns">{e(t["next_sub"])}</p></article>'
+    order = ['sonmat-scrub-house', 'hotteok-flip', 'gimbap-guardians', 'office-paper-toss', 'bunsikjip', 'gyeokpawang', 'kimchi-making', 'jegi-champion', 'hey-you-blocked-me']
     gs = {g['slug']: g for g in G}
-    strip = ''.join(f'<a class="sg" href="{gs[s]["url"]}"><img src="{ART}{s}-scene.webp" width="420" height="310" alt="" loading="lazy">{"<span class=snew>NEW</span>" if s == "jegi-champion" else ""}<b>{e(gs[s][L][0])}</b></a>' for s in order)
+    strip = ''.join(f'<a class="sg" href="{gs[s]["url"]}"><img src="{ART}{s}-scene.webp" width="420" height="310" alt="" loading="lazy">{"<span class=snew>NEW</span>" if s == "hey-you-blocked-me" else ""}<b>{e(gs[s][L][0])}</b></a>' for s in order)
     tick = ''.join(f'<span>{e(x)}</span><i>✳</i>' for x in t['ticker'])
     stats = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in t['stats'])
     s2 = SEC[L]; ko = L == 'ko'; gl = {g['slug']: g for g in G}
@@ -117,7 +117,7 @@ def page(L):
 <link rel="canonical" href="{canon}"><link rel="alternate" hreflang="ko" href="https://qorrmdgjs-bot.github.io{SITE}"><link rel="alternate" hreflang="en" href="https://qorrmdgjs-bot.github.io{SITE}en/">
 <meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:image" content="https://qorrmdgjs-bot.github.io{ART}wide.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}art/joy.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="{BASE}art/babi-lunchbox-640.webp?v=8" imagesrcset="{BASE}art/babi-lunchbox-640.webp?v=8 640w, {BASE}art/babi-lunchbox-1120.webp?v=8 1120w" imagesizes="(max-width:700px) 72vw, 40vw">
+<link rel="preload" as="image" href="{BASE}art/babi-lunchbox-640.webp?v=9" imagesrcset="{BASE}art/babi-lunchbox-640.webp?v=9 640w, {BASE}art/babi-lunchbox-1120.webp?v=9 1120w" imagesizes="(max-width:700px) 72vw, 40vw">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{BASE}style.css?v=1218"></head><body>
@@ -128,7 +128,7 @@ def page(L):
 <section class="hero"><div class="bgword" aria-hidden="true">BITE<br>SIZED</div>
 <div class="htext"><p class="kick">{t['kicker']}</p><h1><span>{e(t['h1a'])}</span><span class="out">{e(t['h1b'])}</span></h1><p class="sub">{e(t['sub'])}</p>
 <div class="ctas"><a class="btn big k" href="#games">▶ {e(t['cta'])} ↓</a><a class="btn big o" href="{hot['url']}"><span class="nw">NEW</span> {e(t['cta2'])}</a></div></div>
-<div class="hart"><button class="mascot" type="button" aria-label="Kim Babi"><img src="{BASE}art/babi-lunchbox-640.webp?v=8" srcset="{BASE}art/babi-lunchbox-640.webp?v=8 640w, {BASE}art/babi-lunchbox-1120.webp?v=8 1120w" sizes="(max-width:700px) 72vw, 40vw" width="640" height="640" alt="" fetchpriority="high"></button>
+<div class="hart"><button class="mascot" type="button" aria-label="Kim Babi"><img src="{BASE}art/babi-lunchbox-640.webp?v=9" srcset="{BASE}art/babi-lunchbox-640.webp?v=9 640w, {BASE}art/babi-lunchbox-1120.webp?v=9 1120w" sizes="(max-width:700px) 72vw, 40vw" width="640" height="640" alt="" fetchpriority="high"></button>
 <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#c">{e(t['badge']*2)}</textPath></text></svg>
 <span class="star" aria-hidden="true">✳</span></div></section>
 <div class="tick" aria-hidden="true"><div>{tick}{tick}</div></div>

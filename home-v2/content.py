@@ -57,16 +57,18 @@ COSTUMES = [  # (파일, ko 이름, ko 한 줄, en 이름, en 한 줄)
  ('sp-kimchi.svg', '김장 바비', '빨간 고무장갑 끼고 배추 네 포기 완료.', 'Kimchi day', 'Red rubber gloves on, four cabbages done.'),
  ('sp-office.svg', '칼퇴 바비', '넥타이 느슨하게, 오늘 일은 여기까지.', 'Clock-out', 'Tie loosened. That’s it for today.'),
  ('sp-snack.svg', '분식집 바비', '떡꼬치 들고 깜짝. “이거 제 거 맞죠?”', 'Snack bar', 'Rice-cake skewer in hand. “Is this mine?”'),
+ ('sp-jegi.svg', '제기차기 바비', '설날엔 제기 한 판. 몇 번까지 찰 수 있을까?', 'Jegi kicker', 'A Seollal classic. How many kicks can you land?'),
+ ('sp-blocked.svg', '네컷 바비', '잠깐, 내 얼굴 보여? 그럼 브이!', 'Photo booth', 'Wait, can you see me? Okay, peace!'),
 ]
 FACES = [('welcome', '반가워', 'Hi!'), ('joy', '신나', 'Yay'), ('proud', '뿌듯', 'Proud'), ('surprise', '깜짝', 'Whoa'), ('relief', '휴', 'Phew'),
          ('sleepy', '졸려', 'Sleepy'), ('tears', '울컥', 'Teary'), ('anger', '부글', 'Grr'), ('fluster', '당황', 'Uh-oh'), ('rest', '쉬는 중', 'Resting')]
 COSTUME_GAME = {'sopung-hotteok-640.webp': 'hotteok-flip', 'sp-bath.svg': 'sonmat-scrub-house', 'sp-picnic.svg': 'gimbap-guardians', 'sp-break.svg': 'gyeokpawang',
-                'sp-kimchi.svg': 'kimchi-making', 'sp-office.svg': 'office-paper-toss', 'sp-snack.svg': 'bunsikjip'}
+                'sp-kimchi.svg': 'kimchi-making', 'sp-office.svg': 'office-paper-toss', 'sp-snack.svg': 'bunsikjip', 'sp-jegi.svg': 'jegi-champion', 'sp-blocked.svg': 'hey-you-blocked-me'}
 SEC = {'ko': dict(story_kick='OUR STORY — SINCE 2026.10', story='걸어온 길', story_sub='김밥 한 줄에서 시작해 아홉 번째 가게까지. 블랑체가 지나온 날들이에요.',
-                  ward_kick='THE WARDROBE', ward='일곱 가게의 바비', ward_sub='게임마다 옷을 갈아입고 출근해요. 눌러서 그 가게로 가 보세요.',
+                  ward_kick='THE WARDROBE', ward='아홉 가게의 바비', ward_sub='게임마다 옷을 갈아입고 출근해요. 눌러서 그 가게로 가 보세요.',
                   faces='표정 모음', story_go='보기'),
        'en': dict(story_kick='OUR STORY — SINCE 2026.10', story='Our Story', story_sub='From one roll of kimbap to our ninth shop. Every step so far.',
-                  ward_kick='THE WARDROBE', ward='Seven Shops, Seven Fits', ward_sub='Babi changes outfits for every game. Tap one to visit that shop.',
+                  ward_kick='THE WARDROBE', ward='Nine Shops, Nine Fits', ward_sub='Babi changes outfits for every game. Tap one to visit that shop.',
                   faces='Faces', story_go='See')}
 
 CONTACT_LABEL = {"ko": "문의", "en": "Contact"}
